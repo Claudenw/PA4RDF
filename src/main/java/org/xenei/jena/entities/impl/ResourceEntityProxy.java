@@ -15,19 +15,15 @@
 package org.xenei.jena.entities.impl;
 
 import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.shared.NotFoundException;
 
+import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-
-import net.sf.cglib.proxy.MethodInterceptor;
-import net.sf.cglib.proxy.MethodProxy;
-
 import org.apache.commons.proxy.exception.InvokerException;
 import org.xenei.jena.entities.EntityManager;
 import org.xenei.jena.entities.PredicateInfo;
 import org.xenei.jena.entities.ResourceWrapper;
 import org.xenei.jena.entities.SubjectInfo;
-import org.xenei.jena.entities.annotations.Predicate;
 
 /**
  * Implements the invoker that the proxy uses.
@@ -35,15 +31,16 @@ import org.xenei.jena.entities.annotations.Predicate;
  * This method intercepts the annotated entity methods as well as the
  * ResourceWrapper.getResource() method.
  */
-public class ResourceEntityProxy implements MethodInterceptor // Invoker
-{
+public class ResourceEntityProxy implements InvocationHandler {
+    private final Object source;
     private final Resource resource;
     private final SubjectInfo subjectInfo;
     private final EntityManager entityManager;
+    private final SubjectInfo sourceSubjectInfo;
 
     /**
      * The constructor
-     * 
+     *
      * @param entityManager
      *            The entity manager to use.
      * @param resource
@@ -51,71 +48,82 @@ public class ResourceEntityProxy implements MethodInterceptor // Invoker
      * @param subjectInfo
      *            The subjectInfo for the resource.
      */
-    public ResourceEntityProxy(final EntityManager entityManager, final Resource resource,
-            final SubjectInfo subjectInfo) {
-        this.resource = resource;
+    public ResourceEntityProxy(final EntityManager entityManager, final Object source, final SubjectInfo subjectInfo,
+            final SubjectInfo sourceSubjectInfo) {
+        this.source = source;
+        resource = ResourceWrapper.getResource( source );
         this.entityManager = entityManager;
         this.subjectInfo = subjectInfo;
+        this.sourceSubjectInfo = sourceSubjectInfo;
     }
 
     /**
      * Invokes an method on the proxy.
      */
     @Override
-    public Object intercept(final Object obj, final Method m, final Object[] args, final MethodProxy proxy)
-            throws Throwable {
-        // handle the cases where the method is not abstract
-        if (!Modifier.isAbstract( m.getModifiers() )) {
-            return interceptNonAbstract( obj, m, args, proxy );
-        } else {
-            return interceptAnnotated( obj, m, args, proxy );
+    public Object invoke(final Object self, final Method thisMethod, final Object[] args) throws Throwable {
+        final PredicateInfo pi = sourceSubjectInfo == null ? null : sourceSubjectInfo.getPredicateInfo( thisMethod );
+        if (pi != null) {
+            if (pi.getPredicate().impl()) {
+                return interceptNonAbstract( self, thisMethod, args, pi );
+            }
         }
+        return interceptAnnotated( self, thisMethod, args );
     }
 
-    private Object interceptAnnotated(final Object obj, final Method m, final Object[] args, final MethodProxy proxy)
+    private Object interceptAnnotated(final Object self, final Method thisMethod, final Object[] args)
             throws Throwable {
-
         // handle the resource wrapper method call.
         // if (ResourceEntityProxy.GET_RESOURCE.equals(m))
-        if (m.getName().equals( "getResource" ) && (m.getParameterTypes().length == 0)
-                && (m.getReturnType() == Resource.class)) {
+        // Pair<Boolean,Object> result = execute( self, thisMethod, args);
+        // if (result.getLeft() ) {
+        // return result.getRight();
+        // }
+        if (thisMethod.getName().equals( "getResource" ) && (thisMethod.getParameterTypes().length == 0)
+                && (thisMethod.getReturnType() == Resource.class)) {
             return resource;
         }
 
-        SubjectInfo workingInfo = subjectInfo;
-        if (m.getDeclaringClass() != subjectInfo.getImplementedClass()) {
+        SubjectInfo workingInfo = null;
+        if (thisMethod.getDeclaringClass() != subjectInfo.getImplementedClass()) {
             // handle the case where T implements Resource and the method is
             // declared in the Resource interface.
-            if (m.getDeclaringClass().isAssignableFrom( Resource.class )
+            if (thisMethod.getDeclaringClass().isAssignableFrom( Resource.class )
                     && Resource.class.isAssignableFrom( subjectInfo.getImplementedClass() )) {
-                return m.invoke( resource, args );
-            } else {
-                workingInfo = entityManager.getSubjectInfo( m.getDeclaringClass() );
+                return thisMethod.invoke( resource, args );
             }
+            workingInfo = entityManager.getSubjectInfo( thisMethod.getDeclaringClass() );
         }
-        final PredicateInfo pi = workingInfo.getPredicateInfo( m );
+        workingInfo = workingInfo == null ? subjectInfo : workingInfo;
+
+        final PredicateInfo pi = workingInfo.getPredicateInfo( thisMethod );
 
         if (pi == null) {
-            if (TypeChecker.canBeSetFrom( workingInfo.getImplementedClass(), subjectInfo.getImplementedClass() )
-                    && TypeChecker.canBeSetFrom( workingInfo.getImplementedClass(), Resource.class )) {
-                final Class<?>[] argTypes = new Class<?>[args.length];
-                for (int i = 0; i < args.length; i++) {
+            try {
+                return MethodLibrary.INSTANCE.exec( thisMethod, this, args );
+            } catch (final NotFoundException e) {
+                // expected
+            }
+            if (TypeChecker.canBeSetFrom( thisMethod.getDeclaringClass(), subjectInfo.getImplementedClass() )
+                    && TypeChecker.canBeSetFrom( thisMethod.getDeclaringClass(), Resource.class )) {
+                final Class<?>[] argTypes = new Class<?>[args == null ? 0 : args.length];
+                for (int i = 0; i < argTypes.length; i++) {
                     argTypes[i] = args[i].getClass();
                 }
                 try {
-                    final Method resourceMethod = Resource.class.getMethod( m.getName(), argTypes );
-                    return resourceMethod.invoke( resource, args );
+                    final Method resourceMethod = Resource.class.getMethod( thisMethod.getName(), argTypes );
+                    return thisMethod.invoke( resource, args );
                 } catch (final Exception e) {
-                    // do nothing thow exception ouside of if.
+                    // do nothing throw exception outside of if.
                 }
             }
-            throw new InvokerException( String.format( "Null method (%s) called", m.getName() ) );
+            throw new InvokerException( String.format( "Null method (%s) called", thisMethod.getName() ) );
         }
 
         if (pi instanceof PredicateInfoImpl) {
-            Object o = ((PredicateInfoImpl) pi).exec( m, resource, args );
-            for (final Method peMethod : subjectInfo.getPredicateInfo( m ).getPostExec()) {
-                o = peMethod.invoke( obj, o );
+            Object o = ((PredicateInfoImpl) pi).exec( thisMethod, resource, args );
+            for (final Method peMethod : subjectInfo.getPredicateInfo( thisMethod ).getPostExec()) {
+                o = peMethod.invoke( self, o );
             }
             return o;
         }
@@ -124,38 +132,47 @@ public class ResourceEntityProxy implements MethodInterceptor // Invoker
                 String.format( "Internal predicateinfo class (%s) not (%s)", pi.getClass(), PredicateInfoImpl.class ) );
     }
 
-    // non abstract annotated methods
-    // override the implementation unless annotatation includes the
-    // update=true value -- not implemented
-    private Object interceptAnnotatedNonAbstract(final Object obj, final Method m, final Object[] args,
-            final MethodProxy proxy, final Predicate p) throws Throwable {
-        return interceptAnnotated( obj, m, args, proxy );
+    // handle the cases where the method is not abstract
+    private Object interceptNonAbstract(final Object self, final Method thisMethod, final Object[] args,
+            final PredicateInfo pi) throws Throwable {
+        // handle the special case methods
+        if (thisMethod.getName().equals( "toString" ) && !thisMethod.isVarArgs()
+                && (thisMethod.getParameterTypes().length == 0)) {
+            return source.toString();
+        }
+        if (thisMethod.getName().equals( "hashCode" )) {
+            return source.hashCode();
+        }
+        if (thisMethod.getName().equals( "equals" )) {
+            return source.equals( args[0] );
+        }
+
+        Object result = interceptAnnotated( self, thisMethod, args );
+        for (final Method m : pi.getPostExec()) {
+            result = m.invoke( source, result );
+        }
+        return result;
     }
 
-    // handle the cases where the method is not abstract
-    private Object interceptNonAbstract(final Object obj, final Method m, final Object[] args, final MethodProxy proxy)
-            throws Throwable {
-        // handle the special case methods
-        if (m.getName().equals( "toString" ) && !m.isVarArgs() && (m.getParameterTypes().length == 0)) {
-            return String.format( "%s[%s]", subjectInfo.getClass(), resource );
+    @Override
+    public boolean equals(final Object o) {
+        if (o == this) {
+            return true;
         }
-        if (m.getName().equals( "hashCode" )) {
-            return resource.hashCode();
+        if (o instanceof ResourceWrapper) {
+            final ResourceWrapper other = (ResourceWrapper) o;
+            return other.getResource().equals( resource );
         }
-        if (m.getName().equals( "equals" )) {
-            if (args[0] instanceof ResourceWrapper) {
-                return resource.equals( ((ResourceWrapper) args[0]).getResource() );
-            }
-            if (args[0] instanceof Resource) {
-                return resource.equals( args[0] );
-            }
-            return false;
-        }
+        return false;
+    }
 
-        final Predicate p = m.getAnnotation( Predicate.class );
-        if (p != null) {
-            return interceptAnnotatedNonAbstract( obj, m, args, proxy, p );
-        }
-        return proxy.invokeSuper( obj, args );
+    @Override
+    public String toString() {
+        return resource.toString();
+    }
+
+    @Override
+    public int hashCode() {
+        return resource.hashCode();
     }
 }

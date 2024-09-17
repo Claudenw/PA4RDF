@@ -16,18 +16,23 @@ package org.xenei.jena.entities.impl.handlers;
 
 import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.ResourceFactory;
-
+import org.xenei.jena.entities.ObjectHandler;
 import org.apache.commons.lang3.StringUtils;
-import org.xenei.jena.entities.impl.ObjectHandler;
 
 /**
  * An ObjectHandler that handles converting RDFNodes to URI strings and visa
  * versa
  */
 public class UriHandler implements ObjectHandler {
+    
+    public static final UriHandler INSTANCE = new UriHandler();
+    
+    private UriHandler() {
+    }
+    
     /**
      * Convert the object as a string to an RDFNode.
-     * 
+     *
      * @param obj
      *            The object to convert
      * @return The RDFNode with the object string value as the URI.
@@ -38,23 +43,13 @@ public class UriHandler implements ObjectHandler {
     }
 
     @Override
-    public boolean equals(final Object o) {
-        return o instanceof UriHandler;
-    }
-
-    @Override
-    public int hashCode() {
-        return toString().hashCode();
-    }
-
-    @Override
     public boolean isEmpty(final Object obj) {
         return (obj == null) || StringUtils.isBlank( String.valueOf( obj ) );
     }
 
     /**
      * Return the URI string for the RDFnode
-     * 
+     *
      * @param node
      *            the RDFNode
      * @return the URI fo the RDF node

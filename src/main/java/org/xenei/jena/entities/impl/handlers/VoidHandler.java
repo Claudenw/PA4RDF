@@ -15,16 +15,20 @@
 package org.xenei.jena.entities.impl.handlers;
 
 import org.apache.jena.rdf.model.RDFNode;
-
-import org.xenei.jena.entities.impl.ObjectHandler;
+import org.xenei.jena.entities.ObjectHandler;
 
 /**
  * An ObjectHandler that always returns null.
  */
 public class VoidHandler implements ObjectHandler {
+    
+    public static final VoidHandler INSTANCE = new VoidHandler();
+    
+    private VoidHandler() {
+    }
     /**
      * Convert the object to null
-     * 
+     *
      * @param obj
      *            The object to convert
      * @return null
@@ -51,7 +55,7 @@ public class VoidHandler implements ObjectHandler {
 
     /**
      * convert the node to a null
-     * 
+     *
      * @param node
      *            The node to convert.
      * @return null.
