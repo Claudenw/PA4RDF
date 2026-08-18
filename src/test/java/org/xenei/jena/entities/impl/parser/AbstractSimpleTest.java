@@ -2,10 +2,12 @@ package org.xenei.jena.entities.impl.parser;
 
 import java.lang.reflect.Method;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.xenei.jena.entities.PredicateInfo;
 import org.xenei.jena.entities.impl.ActionType;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 abstract public class AbstractSimpleTest extends BaseAbstractParserTest
 {
@@ -20,12 +22,12 @@ abstract public class AbstractSimpleTest extends BaseAbstractParserTest
 	{
 		final Method m = classUnderTest.getMethod("getX");
 		final PredicateInfo pi = parser.parse(m);
-		Assert.assertNotNull("getX not parsed", pi);
-		Assert.assertEquals(ActionType.GETTER, pi.getActionType());
-		Assert.assertEquals("getX", pi.getMethodName());
-		Assert.assertEquals("http://example.com/", pi.getNamespace());
-		Assert.assertEquals("http://example.com/x", pi.getUriString());
-		Assert.assertEquals(String.class, pi.getValueClass());
+		assertNotNull(pi, "getX not parsed");
+		assertEquals(ActionType.GETTER, pi.getActionType());
+		assertEquals("getX", pi.getMethodName());
+		assertEquals("http://example.com/", pi.getNamespace());
+		assertEquals("http://example.com/x", pi.getUriString());
+		assertEquals(String.class, pi.getValueClass());
 
 	}
 
@@ -34,12 +36,12 @@ abstract public class AbstractSimpleTest extends BaseAbstractParserTest
 	{
 		final Method m = classUnderTest.getMethod("hasX");
 		final PredicateInfo pi = parser.parse(m);
-		Assert.assertNotNull("hasX not parsed", pi);
-		Assert.assertEquals(ActionType.EXISTENTIAL, pi.getActionType());
-		Assert.assertEquals("hasX", pi.getMethodName());
-		Assert.assertEquals("http://example.com/", pi.getNamespace());
-		Assert.assertEquals("http://example.com/x", pi.getUriString());
-		Assert.assertEquals(boolean.class, pi.getValueClass());
+		assertNotNull(pi, "hasX not parsed");
+		assertEquals(ActionType.EXISTENTIAL, pi.getActionType());
+		assertEquals("hasX", pi.getMethodName());
+		assertEquals("http://example.com/", pi.getNamespace());
+		assertEquals("http://example.com/x", pi.getUriString());
+		assertEquals(boolean.class, pi.getValueClass());
 
 	}
 
@@ -48,12 +50,12 @@ abstract public class AbstractSimpleTest extends BaseAbstractParserTest
 	{
 		final Method m = classUnderTest.getMethod("removeX");
 		final PredicateInfo pi = parser.parse(m);
-		Assert.assertNotNull("removeX not parsed", pi);
-		Assert.assertEquals(ActionType.REMOVER, pi.getActionType());
-		Assert.assertEquals("removeX", pi.getMethodName());
-		Assert.assertEquals("http://example.com/", pi.getNamespace());
-		Assert.assertEquals("http://example.com/x", pi.getUriString());
-		Assert.assertEquals(null, pi.getValueClass());
+		assertNotNull(pi, "removeX not parsed");
+		assertEquals(ActionType.REMOVER, pi.getActionType());
+		assertEquals("removeX", pi.getMethodName());
+		assertEquals("http://example.com/", pi.getNamespace());
+		assertEquals("http://example.com/x", pi.getUriString());
+		assertEquals(null, pi.getValueClass());
 
 	}
 
@@ -62,35 +64,35 @@ abstract public class AbstractSimpleTest extends BaseAbstractParserTest
 	{
 		final Method m = classUnderTest.getMethod("setX", String.class);
 		PredicateInfo pi = parser.parse(m);
-		Assert.assertNotNull("setX not parsed", pi);
-		Assert.assertEquals(ActionType.SETTER, pi.getActionType());
-		Assert.assertEquals("setX", pi.getMethodName());
-		Assert.assertEquals("http://example.com/", pi.getNamespace());
-		Assert.assertEquals("http://example.com/x", pi.getUriString());
-		Assert.assertEquals(String.class, pi.getValueClass());
+		assertNotNull(pi, "setX not parsed");
+		assertEquals(ActionType.SETTER, pi.getActionType());
+		assertEquals("setX", pi.getMethodName());
+		assertEquals("http://example.com/", pi.getNamespace());
+		assertEquals("http://example.com/x", pi.getUriString());
+		assertEquals(String.class, pi.getValueClass());
 
 		pi = subjectInfo.getPredicateInfo(classUnderTest.getMethod("getX"));
-		Assert.assertNotNull("getX not parsed", pi);
-		Assert.assertEquals(ActionType.GETTER, pi.getActionType());
-		Assert.assertEquals("getX", pi.getMethodName());
-		Assert.assertEquals("http://example.com/", pi.getNamespace());
-		Assert.assertEquals("http://example.com/x", pi.getUriString());
-		Assert.assertEquals(String.class, pi.getValueClass());
+		assertNotNull(pi, "getX not parsed");
+		assertEquals(ActionType.GETTER, pi.getActionType());
+		assertEquals("getX", pi.getMethodName());
+		assertEquals("http://example.com/", pi.getNamespace());
+		assertEquals("http://example.com/x", pi.getUriString());
+		assertEquals(String.class, pi.getValueClass());
 
 		pi = subjectInfo.getPredicateInfo(classUnderTest.getMethod("hasX"));
-		Assert.assertNotNull("hasX not parsed", pi);
-		Assert.assertEquals(ActionType.EXISTENTIAL, pi.getActionType());
-		Assert.assertEquals("hasX", pi.getMethodName());
-		Assert.assertEquals("http://example.com/", pi.getNamespace());
-		Assert.assertEquals("http://example.com/x", pi.getUriString());
-		Assert.assertEquals(boolean.class, pi.getValueClass());
+		assertNotNull(pi, "hasX not parsed");
+		assertEquals(ActionType.EXISTENTIAL, pi.getActionType());
+		assertEquals("hasX", pi.getMethodName());
+		assertEquals("http://example.com/", pi.getNamespace());
+		assertEquals("http://example.com/x", pi.getUriString());
+		assertEquals(boolean.class, pi.getValueClass());
 
 		pi = subjectInfo.getPredicateInfo(classUnderTest.getMethod("removeX"));
-		Assert.assertNotNull("removeX not parsed", pi);
-		Assert.assertEquals(ActionType.REMOVER, pi.getActionType());
-		Assert.assertEquals("removeX", pi.getMethodName());
-		Assert.assertEquals("http://example.com/", pi.getNamespace());
-		Assert.assertEquals("http://example.com/x", pi.getUriString());
-		Assert.assertEquals(null, pi.getValueClass());
+		assertNotNull(pi, "removeX not parsed");
+		assertEquals(ActionType.REMOVER, pi.getActionType());
+		assertEquals("removeX", pi.getMethodName());
+		assertEquals("http://example.com/", pi.getNamespace());
+		assertEquals("http://example.com/x", pi.getUriString());
+		assertEquals(null, pi.getValueClass());
 	}
 }

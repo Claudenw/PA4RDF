@@ -18,11 +18,14 @@ import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.Resource;
 
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xenei.jena.entities.testing.abst.SingleValuePrimitiveTestClass;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 public class SingleValuePrimitiveEntityTests
 {
@@ -30,7 +33,7 @@ public class SingleValuePrimitiveEntityTests
 	private SingleValuePrimitiveTestClass tc;
 	private Model model;
 
-	@Before
+	@BeforeEach
 	public void setup() throws Exception
 	{
 		model = ModelFactory.createDefaultModel();
@@ -40,7 +43,7 @@ public class SingleValuePrimitiveEntityTests
 		tc = manager.read(r, SingleValuePrimitiveTestClass.class);
 	}
 
-	@After
+	@AfterEach
 	public void teardown()
 	{
 		model.close();
@@ -50,18 +53,18 @@ public class SingleValuePrimitiveEntityTests
 	public void testBoolean()
 	{
 		tc.setBool(true);
-		Assert.assertTrue(tc.isBool());
+		assertTrue(tc.isBool());
 		tc.setBool(false);
-		Assert.assertTrue(!tc.isBool());
+		assertTrue(!tc.isBool());
 		tc.setBool(Boolean.TRUE);
-		Assert.assertTrue(tc.isBool());
+		assertTrue(tc.isBool());
 		tc.setBool(Boolean.FALSE);
-		Assert.assertTrue(!tc.isBool());
+		assertTrue(!tc.isBool());
 		tc.removeBool();
 		try
 		{
 			tc.isBool();
-			Assert.fail("Should have thrown NullPointerException");
+			fail("Should have thrown NullPointerException");
 		}
 		catch (final NullPointerException e)
 		{
@@ -75,16 +78,16 @@ public class SingleValuePrimitiveEntityTests
 		final char c = 'a';
 		final Character cc = new Character(c);
 		tc.setChar(c);
-		Assert.assertEquals(cc, Character.valueOf(tc.getChar()));
+		assertEquals(cc, Character.valueOf(tc.getChar()));
 		tc.setChar('x');
-		Assert.assertTrue(!cc.equals(tc.getChar()));
+		assertTrue(!cc.equals(tc.getChar()));
 		tc.setChar(cc);
-		Assert.assertEquals(cc, Character.valueOf(tc.getChar()));
+		assertEquals(cc, Character.valueOf(tc.getChar()));
 		tc.removeChar();
 		try
 		{
 			tc.getChar();
-			Assert.fail("Should have thrown NullPointerException");
+			fail("Should have thrown NullPointerException");
 		}
 		catch (final NullPointerException e)
 		{
@@ -98,16 +101,16 @@ public class SingleValuePrimitiveEntityTests
 		final double c = 3.14;
 		final Double cc = new Double(c);
 		tc.setDbl(c);
-		Assert.assertEquals(cc, Double.valueOf(tc.getDbl()));
+		assertEquals(cc, Double.valueOf(tc.getDbl()));
 		tc.setDbl(0.0);
-		Assert.assertTrue(!cc.equals(tc.getDbl()));
+		assertTrue(!cc.equals(tc.getDbl()));
 		tc.setDbl(cc);
-		Assert.assertEquals(cc, Double.valueOf(tc.getDbl()));
+		assertEquals(cc, Double.valueOf(tc.getDbl()));
 		tc.removeDbl();
 		try
 		{
 			tc.getDbl();
-			Assert.fail("Should have thrown NullPointerException");
+			fail("Should have thrown NullPointerException");
 		}
 		catch (final NullPointerException e)
 		{
@@ -122,16 +125,16 @@ public class SingleValuePrimitiveEntityTests
 		final float c = 3.14F;
 		final Float cc = new Float(c);
 		tc.setFlt(c);
-		Assert.assertEquals(cc, Float.valueOf(tc.getFlt()));
+		assertEquals(cc, Float.valueOf(tc.getFlt()));
 		tc.setFlt(0.0F);
-		Assert.assertTrue(!cc.equals(tc.getFlt()));
+		assertTrue(!cc.equals(tc.getFlt()));
 		tc.setFlt(cc);
-		Assert.assertEquals(cc, Float.valueOf(tc.getFlt()));
+		assertEquals(cc, Float.valueOf(tc.getFlt()));
 		tc.removeFlt();
 		try
 		{
 			tc.getFlt();
-			Assert.fail("Should have thrown NullPointerException");
+			fail("Should have thrown NullPointerException");
 		}
 		catch (final NullPointerException e)
 		{
@@ -146,16 +149,16 @@ public class SingleValuePrimitiveEntityTests
 		final int c = 3;
 		final Integer cc = new Integer(c);
 		tc.setInt(c);
-		Assert.assertEquals(cc, Integer.valueOf(tc.getInt()));
+		assertEquals(cc, Integer.valueOf(tc.getInt()));
 		tc.setInt(0);
-		Assert.assertTrue(!cc.equals(tc.getInt()));
+		assertTrue(!cc.equals(tc.getInt()));
 		tc.setInt(cc);
-		Assert.assertEquals(cc, Integer.valueOf(tc.getInt()));
+		assertEquals(cc, Integer.valueOf(tc.getInt()));
 		tc.removeInt();
 		try
 		{
 			tc.getInt();
-			Assert.fail("Should have thrown NullPointerException");
+			fail("Should have thrown NullPointerException");
 		}
 		catch (final NullPointerException e)
 		{
@@ -170,16 +173,16 @@ public class SingleValuePrimitiveEntityTests
 		final long c = 3;
 		final Long cc = new Long(c);
 		tc.setLng(c);
-		Assert.assertEquals(cc, Long.valueOf(tc.getLng()));
+		assertEquals(cc, Long.valueOf(tc.getLng()));
 		tc.setLng(0L);
-		Assert.assertTrue(!cc.equals(tc.getLng()));
+		assertTrue(!cc.equals(tc.getLng()));
 		tc.setLng(cc);
-		Assert.assertEquals(cc, Long.valueOf(tc.getLng()));
+		assertEquals(cc, Long.valueOf(tc.getLng()));
 		tc.removeLng();
 		try
 		{
 			tc.getLng();
-			Assert.fail("Should have thrown NullPointerException");
+			fail("Should have thrown NullPointerException");
 		}
 		catch (final NullPointerException e)
 		{

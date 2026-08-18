@@ -14,6 +14,8 @@
  */
 package org.xenei.jena.entities;
 
+import org.apache.jena.ontology.models.ModelMakerImpl;
+import org.apache.jena.ontology.models.SimpleGraphMaker;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.Resource;
@@ -22,11 +24,14 @@ import org.apache.jena.util.iterator.ExtendedIterator;
 import java.lang.reflect.Method;
 import java.util.List;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xenei.jena.entities.testing.abst.TestPropertyRenamingInterface;
 import org.xenei.jena.entities.testing.iface.TestInterface;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class ResourceEntityProxyTest
 {
@@ -34,10 +39,10 @@ public class ResourceEntityProxyTest
 	private Model model;
 	private EntityManager manager;
 
-	@Before
+	@BeforeEach
 	public void setup()
 	{
-		model = ModelFactory.createMemModelMaker().createDefaultModel();
+		model = new ModelMakerImpl(new SimpleGraphMaker()).createDefaultModel();
 		manager = EntityManagerFactory.getEntityManager();
 	}
 	
@@ -45,14 +50,14 @@ public class ResourceEntityProxyTest
 	public void testGetEntityManger() throws IllegalArgumentException, MissingAnnotation {
 		final Resource r = model.createResource("http://localhost/foo");
 		final ResourceWrapper ti1 = (ResourceWrapper) manager.read(r, TestInterface.class);
-		Assert.assertEquals( manager, ti1.getEntityManager());	
+		assertEquals( manager, ti1.getEntityManager());	
 	}
 
 	@Test
 	public void testGetResource() throws IllegalArgumentException, MissingAnnotation {
 		final Resource r = model.createResource("http://localhost/foo");
 		final ResourceWrapper ti1 = (ResourceWrapper) manager.read(r, TestInterface.class);
-		Assert.assertEquals( r, ti1.getResource());	
+		assertEquals( r, ti1.getResource());	
 	}
 	
 	@Test
@@ -60,7 +65,7 @@ public class ResourceEntityProxyTest
 		final Resource r = model.createResource("http://localhost/foo");
 		final ResourceWrapper ti1 = (ResourceWrapper) manager.read(r, TestInterface.class);
 		SubjectInfo info = ti1.getSubjectInfo();
-		Assert.assertEquals( TestInterface.class, info.getImplementedClass());
+		assertEquals( TestInterface.class, info.getImplementedClass());
 	}
 	
 	
@@ -71,9 +76,9 @@ public class ResourceEntityProxyTest
 		final TestInterface ti1 = manager.read(r, TestInterface.class);
 		final TestInterface ti2 = manager.read(r, TestInterface.class);
 
-		Assert.assertEquals(ti1, ti2);
-		Assert.assertEquals(ti2, ti1);
-		Assert.assertEquals(ti1.hashCode(), ti2.hashCode());
+		assertEquals(ti1, ti2);
+		assertEquals(ti2, ti1);
+		assertEquals(ti1.hashCode(), ti2.hashCode());
 	}
 
 	@Test
@@ -84,7 +89,7 @@ public class ResourceEntityProxyTest
 		final SubjectInfo ci = manager.getSubjectInfo(TestInterface.class);
 		final String namespaceStr = "http://localhost/test#";
 
-		Assert.assertEquals(TestInterface.class, ci.getImplementedClass());
+		assertEquals(TestInterface.class, ci.getImplementedClass());
 
 		PredicateInfo pi = null;
 		Method m = null;
@@ -93,70 +98,70 @@ public class ResourceEntityProxyTest
 
 		m = TestInterface.class.getMethod("setBar", String.class);
 		pi = ci.getPredicateInfo(m);
-		Assert.assertEquals("setBar", pi.getMethodName());
-		Assert.assertEquals(namespaceStr, pi.getNamespace());
-		Assert.assertEquals(namespaceStr + "bar", pi.getUriString());
-		Assert.assertEquals(String.class, pi.getValueClass());
+		assertEquals("setBar", pi.getMethodName());
+		assertEquals(namespaceStr, pi.getNamespace());
+		assertEquals(namespaceStr + "bar", pi.getUriString());
+		assertEquals(String.class, pi.getValueClass());
 
 		m = TestInterface.class.getMethod("getBar");
 		pi = ci.getPredicateInfo(m);
-		Assert.assertEquals("getBar", pi.getMethodName());
-		Assert.assertEquals(namespaceStr, pi.getNamespace());
-		Assert.assertEquals(namespaceStr + "bar", pi.getUriString());
-		Assert.assertEquals(String.class, pi.getValueClass());
+		assertEquals("getBar", pi.getMethodName());
+		assertEquals(namespaceStr, pi.getNamespace());
+		assertEquals(namespaceStr + "bar", pi.getUriString());
+		assertEquals(String.class, pi.getValueClass());
 
 		m = TestInterface.class.getMethod("removeBar");
 		pi = ci.getPredicateInfo(m);
-		Assert.assertEquals("removeBar", pi.getMethodName());
-		Assert.assertEquals(namespaceStr, pi.getNamespace());
-		Assert.assertEquals(namespaceStr + "bar", pi.getUriString());
-		Assert.assertEquals(null, pi.getValueClass());
+		assertEquals("removeBar", pi.getMethodName());
+		assertEquals(namespaceStr, pi.getNamespace());
+		assertEquals(namespaceStr + "bar", pi.getUriString());
+		assertEquals(null, pi.getValueClass());
 
 		// BAZ test
 
 		m = TestInterface.class.getMethod("addBaz", String.class);
 		pi = ci.getPredicateInfo(m);
-		Assert.assertEquals("addBaz", pi.getMethodName());
-		Assert.assertEquals(namespaceStr, pi.getNamespace());
-		Assert.assertEquals(namespaceStr + "baz", pi.getUriString());
-		Assert.assertEquals(String.class, pi.getValueClass());
+		assertEquals("addBaz", pi.getMethodName());
+		assertEquals(namespaceStr, pi.getNamespace());
+		assertEquals(namespaceStr + "baz", pi.getUriString());
+		assertEquals(String.class, pi.getValueClass());
 
 		m = TestInterface.class.getMethod("getBaz");
 		pi = ci.getPredicateInfo(m);
-		Assert.assertEquals("getBaz", pi.getMethodName());
-		Assert.assertEquals(namespaceStr, pi.getNamespace());
-		Assert.assertEquals(namespaceStr + "baz", pi.getUriString());
-		Assert.assertEquals(ExtendedIterator.class, pi.getValueClass());
+		assertEquals("getBaz", pi.getMethodName());
+		assertEquals(namespaceStr, pi.getNamespace());
+		assertEquals(namespaceStr + "baz", pi.getUriString());
+		assertEquals(ExtendedIterator.class, pi.getValueClass());
 
 		m = TestInterface.class.getMethod("removeBaz", String.class);
 		pi = ci.getPredicateInfo(m);
-		Assert.assertEquals("removeBaz", pi.getMethodName());
-		Assert.assertEquals(namespaceStr, pi.getNamespace());
-		Assert.assertEquals(namespaceStr + "baz", pi.getUriString());
-		Assert.assertEquals(String.class, pi.getValueClass());
+		assertEquals("removeBaz", pi.getMethodName());
+		assertEquals(namespaceStr, pi.getNamespace());
+		assertEquals(namespaceStr + "baz", pi.getUriString());
+		assertEquals(String.class, pi.getValueClass());
 
 		// flag test
 
 		m = TestInterface.class.getMethod("setFlag", Boolean.class);
 		pi = ci.getPredicateInfo(m);
-		Assert.assertEquals("setFlag", pi.getMethodName());
-		Assert.assertEquals(namespaceStr, pi.getNamespace());
-		Assert.assertEquals(namespaceStr + "flag", pi.getUriString());
-		Assert.assertEquals(Boolean.class, pi.getValueClass());
+		assertEquals("setFlag", pi.getMethodName());
+		assertEquals(namespaceStr, pi.getNamespace());
+		assertEquals(namespaceStr + "flag", pi.getUriString());
+		assertEquals(Boolean.class, pi.getValueClass());
 
 		m = TestInterface.class.getMethod("isFlag");
 		pi = ci.getPredicateInfo(m);
-		Assert.assertEquals("isFlag", pi.getMethodName());
-		Assert.assertEquals(namespaceStr, pi.getNamespace());
-		Assert.assertEquals(namespaceStr + "flag", pi.getUriString());
-		Assert.assertEquals(Boolean.class, pi.getValueClass());
+		assertEquals("isFlag", pi.getMethodName());
+		assertEquals(namespaceStr, pi.getNamespace());
+		assertEquals(namespaceStr + "flag", pi.getUriString());
+		assertEquals(Boolean.class, pi.getValueClass());
 
 		m = TestInterface.class.getMethod("removeFlag");
 		pi = ci.getPredicateInfo(m);
-		Assert.assertEquals("removeFlag", pi.getMethodName());
-		Assert.assertEquals(namespaceStr, pi.getNamespace());
-		Assert.assertEquals(namespaceStr + "flag", pi.getUriString());
-		Assert.assertEquals(null, pi.getValueClass());
+		assertEquals("removeFlag", pi.getMethodName());
+		assertEquals(namespaceStr, pi.getNamespace());
+		assertEquals(namespaceStr + "flag", pi.getUriString());
+		assertEquals(null, pi.getValueClass());
 	}
 
 	@Test
@@ -167,7 +172,7 @@ public class ResourceEntityProxyTest
 				.getSubjectInfo(TestPropertyRenamingInterface.class);
 		final String namespace = "http://localhost/different#";
 
-		Assert.assertEquals(TestPropertyRenamingInterface.class,
+		assertEquals(TestPropertyRenamingInterface.class,
 				ci.getImplementedClass());
 
 		PredicateInfo pi = null;
@@ -178,73 +183,73 @@ public class ResourceEntityProxyTest
 		m = TestPropertyRenamingInterface.class.getMethod("setFoomer2",
 				String.class);
 		pi = ci.getPredicateInfo(m);
-		Assert.assertEquals("setFoomer2", pi.getMethodName());
-		Assert.assertEquals(namespace, pi.getNamespace());
-		Assert.assertEquals(namespace + "foo2", pi.getUriString());
-		Assert.assertEquals(String.class, pi.getValueClass());
+		assertEquals("setFoomer2", pi.getMethodName());
+		assertEquals(namespace, pi.getNamespace());
+		assertEquals(namespace + "foo2", pi.getUriString());
+		assertEquals(String.class, pi.getValueClass());
 
 		m = TestPropertyRenamingInterface.class.getMethod("getFoomer2");
 		pi = ci.getPredicateInfo(m);
-		Assert.assertEquals("getFoomer2", pi.getMethodName());
-		Assert.assertEquals(namespace, pi.getNamespace());
-		Assert.assertEquals(namespace + "foo2", pi.getUriString());
-		Assert.assertEquals(String.class, pi.getValueClass());
+		assertEquals("getFoomer2", pi.getMethodName());
+		assertEquals(namespace, pi.getNamespace());
+		assertEquals(namespace + "foo2", pi.getUriString());
+		assertEquals(String.class, pi.getValueClass());
 
 		m = TestPropertyRenamingInterface.class.getMethod("removeFoomer2");
 		pi = ci.getPredicateInfo(m);
-		Assert.assertEquals("removeFoomer2", pi.getMethodName());
-		Assert.assertEquals(namespace, pi.getNamespace());
-		Assert.assertEquals(namespace + "foo2", pi.getUriString());
-		Assert.assertEquals(null, pi.getValueClass());
+		assertEquals("removeFoomer2", pi.getMethodName());
+		assertEquals(namespace, pi.getNamespace());
+		assertEquals(namespace + "foo2", pi.getUriString());
+		assertEquals(null, pi.getValueClass());
 
 		// BAZ test
 
 		m = TestPropertyRenamingInterface.class.getMethod("addFoomer",
 				String.class);
 		pi = ci.getPredicateInfo(m);
-		Assert.assertEquals("addFoomer", pi.getMethodName());
-		Assert.assertEquals(namespace, pi.getNamespace());
-		Assert.assertEquals(namespace + "foo", pi.getUriString());
-		Assert.assertEquals(String.class, pi.getValueClass());
+		assertEquals("addFoomer", pi.getMethodName());
+		assertEquals(namespace, pi.getNamespace());
+		assertEquals(namespace + "foo", pi.getUriString());
+		assertEquals(String.class, pi.getValueClass());
 
 		m = TestPropertyRenamingInterface.class.getMethod("getFoomer");
 		pi = ci.getPredicateInfo(m);
-		Assert.assertEquals("getFoomer", pi.getMethodName());
-		Assert.assertEquals(namespace, pi.getNamespace());
-		Assert.assertEquals(namespace + "foo", pi.getUriString());
-		Assert.assertEquals(ExtendedIterator.class, pi.getValueClass());
+		assertEquals("getFoomer", pi.getMethodName());
+		assertEquals(namespace, pi.getNamespace());
+		assertEquals(namespace + "foo", pi.getUriString());
+		assertEquals(ExtendedIterator.class, pi.getValueClass());
 
 		m = TestPropertyRenamingInterface.class.getMethod("removeFoomer",
 				String.class);
 		pi = ci.getPredicateInfo(m);
-		Assert.assertEquals("removeFoomer", pi.getMethodName());
-		Assert.assertEquals(namespace, pi.getNamespace());
-		Assert.assertEquals(namespace + "foo", pi.getUriString());
-		Assert.assertEquals(String.class, pi.getValueClass());
+		assertEquals("removeFoomer", pi.getMethodName());
+		assertEquals(namespace, pi.getNamespace());
+		assertEquals(namespace + "foo", pi.getUriString());
+		assertEquals(String.class, pi.getValueClass());
 
 		// flag test
 
 		m = TestPropertyRenamingInterface.class.getMethod("setFoomer3",
 				Boolean.class);
 		pi = ci.getPredicateInfo(m);
-		Assert.assertEquals("setFoomer3", pi.getMethodName());
-		Assert.assertEquals(namespace, pi.getNamespace());
-		Assert.assertEquals(namespace + "foo3", pi.getUriString());
-		Assert.assertEquals(Boolean.class, pi.getValueClass());
+		assertEquals("setFoomer3", pi.getMethodName());
+		assertEquals(namespace, pi.getNamespace());
+		assertEquals(namespace + "foo3", pi.getUriString());
+		assertEquals(Boolean.class, pi.getValueClass());
 
 		m = TestPropertyRenamingInterface.class.getMethod("isFoomer3");
 		pi = ci.getPredicateInfo(m);
-		Assert.assertEquals("isFoomer3", pi.getMethodName());
-		Assert.assertEquals(namespace, pi.getNamespace());
-		Assert.assertEquals(namespace + "foo3", pi.getUriString());
-		Assert.assertEquals(Boolean.class, pi.getValueClass());
+		assertEquals("isFoomer3", pi.getMethodName());
+		assertEquals(namespace, pi.getNamespace());
+		assertEquals(namespace + "foo3", pi.getUriString());
+		assertEquals(Boolean.class, pi.getValueClass());
 
 		m = TestPropertyRenamingInterface.class.getMethod("removeFoomer3");
 		pi = ci.getPredicateInfo(m);
-		Assert.assertEquals("removeFoomer3", pi.getMethodName());
-		Assert.assertEquals(namespace, pi.getNamespace());
-		Assert.assertEquals(namespace + "foo3", pi.getUriString());
-		Assert.assertEquals(null, pi.getValueClass());
+		assertEquals("removeFoomer3", pi.getMethodName());
+		assertEquals(namespace, pi.getNamespace());
+		assertEquals(namespace + "foo3", pi.getUriString());
+		assertEquals(null, pi.getValueClass());
 	}
 
 	@Test
@@ -254,30 +259,29 @@ public class ResourceEntityProxyTest
 		final TestInterface ti1 = manager.read(r, TestInterface.class);
 
 		ti1.setBar("foo");
-		Assert.assertEquals("foo", ti1.getBar());
+		assertEquals("foo", ti1.getBar());
 		ti1.removeBar();
-		Assert.assertEquals(null, ti1.getBar());
+		assertEquals(null, ti1.getBar());
 
 		ti1.addBaz("foo");
 		ti1.addBaz("foo2");
 		List<String> result = ti1.getBaz().toList();
-		Assert.assertEquals(2, result.size());
-		Assert.assertTrue(result.contains("foo"));
-		Assert.assertTrue(result.contains("foo2"));
+		assertEquals(2, result.size());
+		assertTrue(result.contains("foo"));
+		assertTrue(result.contains("foo2"));
 		ti1.removeBaz("foo");
 		result = ti1.getBaz().toList();
-		Assert.assertEquals(1, result.size());
-		Assert.assertTrue(result.contains("foo2"));
+		assertEquals(1, result.size());
+		assertTrue(result.contains("foo2"));
 		ti1.removeBaz("foo2");
 		result = ti1.getBaz().toList();
-		Assert.assertEquals(0, result.size());
+		assertEquals(0, result.size());
 
 		ti1.setFlag(true);
-		Assert.assertTrue(ti1.isFlag());
+		assertTrue(ti1.isFlag());
 		ti1.setFlag(false);
-		Assert.assertTrue(!ti1.isFlag());
+		assertTrue(!ti1.isFlag());
 		ti1.removeFlag();
-		Assert.assertNull(ti1.isFlag());
-
+		assertNull(ti1.isFlag());
 	}
 }

@@ -18,11 +18,14 @@ import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.Resource;
 
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xenei.jena.entities.testing.abst.SingleValueMixedTypeTestClass;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class SingleValueMixedObjectEntityTests
 {
@@ -30,7 +33,7 @@ public class SingleValueMixedObjectEntityTests
 	private SingleValueMixedTypeTestClass tc;
 	private Model model;
 
-	@Before
+	@BeforeEach
 	public void setup() throws Exception
 	{
 		final EntityManager manager = EntityManagerFactory.getEntityManager();
@@ -40,7 +43,7 @@ public class SingleValueMixedObjectEntityTests
 		tc = manager.read(r, SingleValueMixedTypeTestClass.class);
 	}
 
-	@After
+	@AfterEach
 	public void teardown()
 	{
 		model.close();
@@ -50,28 +53,28 @@ public class SingleValueMixedObjectEntityTests
 	public void testB()
 	{
 		tc.setB(true);
-		Assert.assertTrue(tc.isB());
+		assertTrue(tc.isB());
 		tc.setB(false);
-		Assert.assertTrue(!tc.isB());
+		assertTrue(!tc.isB());
 		tc.setB(Boolean.TRUE);
-		Assert.assertTrue(tc.isB());
+		assertTrue(tc.isB());
 		tc.setB(Boolean.FALSE);
-		Assert.assertTrue(!tc.isB());
+		assertTrue(!tc.isB());
 
 	}
 
 	@Test
 	public void testBoolean()
 	{
-		Assert.assertNull(tc.isBool());
+		assertNull(tc.isBool());
 		tc.setBool(true);
-		Assert.assertTrue(tc.isBool());
+		assertTrue(tc.isBool());
 		tc.setBool(false);
-		Assert.assertTrue(!tc.isBool());
+		assertTrue(!tc.isBool());
 		tc.setBool(Boolean.TRUE);
-		Assert.assertTrue(tc.isBool());
+		assertTrue(tc.isBool());
 		tc.setBool(Boolean.FALSE);
-		Assert.assertTrue(!tc.isBool());
+		assertTrue(!tc.isBool());
 
 	}
 
@@ -81,11 +84,11 @@ public class SingleValueMixedObjectEntityTests
 		final char c = 'a';
 		final Character cc = new Character(c);
 		tc.setC(c);
-		Assert.assertEquals(cc, Character.valueOf(tc.getC()));
+		assertEquals(cc, Character.valueOf(tc.getC()));
 		tc.setC('x');
-		Assert.assertTrue(!cc.equals(tc.getC()));
+		assertTrue(!cc.equals(tc.getC()));
 		tc.setC(cc);
-		Assert.assertEquals(cc, Character.valueOf(tc.getC()));
+		assertEquals(cc, Character.valueOf(tc.getC()));
 
 	}
 
@@ -94,13 +97,13 @@ public class SingleValueMixedObjectEntityTests
 	{
 		final char c = 'a';
 		final Character cc = new Character(c);
-		Assert.assertNull(tc.getChar());
+		assertNull(tc.getChar());
 		tc.setChar(c);
-		Assert.assertEquals(cc, Character.valueOf(tc.getChar()));
+		assertEquals(cc, Character.valueOf(tc.getChar()));
 		tc.setChar('x');
-		Assert.assertTrue(!cc.equals(tc.getChar()));
+		assertTrue(!cc.equals(tc.getChar()));
 		tc.setChar(cc);
-		Assert.assertEquals(cc, Character.valueOf(tc.getChar()));
+		assertEquals(cc, Character.valueOf(tc.getChar()));
 	}
 
 	@Test
@@ -109,11 +112,11 @@ public class SingleValueMixedObjectEntityTests
 		final double c = 3.14;
 		final Double cc = new Double(c);
 		tc.setD(c);
-		Assert.assertEquals(cc, Double.valueOf(tc.getD()));
+		assertEquals(cc, Double.valueOf(tc.getD()));
 		tc.setD(0.0);
-		Assert.assertTrue(!cc.equals(tc.getD()));
+		assertTrue(!cc.equals(tc.getD()));
 		tc.setD(cc);
-		Assert.assertEquals(cc, Double.valueOf(tc.getD()));
+		assertEquals(cc, Double.valueOf(tc.getD()));
 	}
 
 	@Test
@@ -121,13 +124,13 @@ public class SingleValueMixedObjectEntityTests
 	{
 		final double c = 3.14;
 		final Double cc = new Double(c);
-		Assert.assertNull(tc.getDbl());
+		assertNull(tc.getDbl());
 		tc.setDbl(c);
-		Assert.assertEquals(cc, Double.valueOf(tc.getDbl()));
+		assertEquals(cc, Double.valueOf(tc.getDbl()));
 		tc.setDbl(0.0);
-		Assert.assertTrue(!cc.equals(tc.getDbl()));
+		assertTrue(!cc.equals(tc.getDbl()));
 		tc.setDbl(cc);
-		Assert.assertEquals(cc, Double.valueOf(tc.getDbl()));
+		assertEquals(cc, Double.valueOf(tc.getDbl()));
 	}
 
 	@Test
@@ -136,11 +139,11 @@ public class SingleValueMixedObjectEntityTests
 		final float c = 3.14F;
 		final Float cc = new Float(c);
 		tc.setF(c);
-		Assert.assertEquals(cc, Float.valueOf(tc.getF()));
+		assertEquals(cc, Float.valueOf(tc.getF()));
 		tc.setF(0.0F);
-		Assert.assertTrue(!cc.equals(tc.getF()));
+		assertTrue(!cc.equals(tc.getF()));
 		tc.setF(cc);
-		Assert.assertEquals(cc, Float.valueOf(tc.getF()));
+		assertEquals(cc, Float.valueOf(tc.getF()));
 	}
 
 	@Test
@@ -148,13 +151,13 @@ public class SingleValueMixedObjectEntityTests
 	{
 		final float c = 3.14F;
 		final Float cc = new Float(c);
-		Assert.assertNull(tc.getFlt());
+		assertNull(tc.getFlt());
 		tc.setFlt(c);
-		Assert.assertEquals(cc, Float.valueOf(tc.getFlt()));
+		assertEquals(cc, Float.valueOf(tc.getFlt()));
 		tc.setFlt(0.0F);
-		Assert.assertTrue(!cc.equals(tc.getFlt()));
+		assertTrue(!cc.equals(tc.getFlt()));
 		tc.setFlt(cc);
-		Assert.assertEquals(cc, Float.valueOf(tc.getFlt()));
+		assertEquals(cc, Float.valueOf(tc.getFlt()));
 
 	}
 
@@ -164,11 +167,11 @@ public class SingleValueMixedObjectEntityTests
 		final int c = 3;
 		final Integer cc = new Integer(c);
 		tc.setI(c);
-		Assert.assertEquals(cc, Integer.valueOf(tc.getI()));
+		assertEquals(cc, Integer.valueOf(tc.getI()));
 		tc.setI(0);
-		Assert.assertTrue(!cc.equals(tc.getI()));
+		assertTrue(!cc.equals(tc.getI()));
 		tc.setI(cc);
-		Assert.assertEquals(cc, Integer.valueOf(tc.getI()));
+		assertEquals(cc, Integer.valueOf(tc.getI()));
 	}
 
 	@Test
@@ -176,13 +179,13 @@ public class SingleValueMixedObjectEntityTests
 	{
 		final int c = 3;
 		final Integer cc = new Integer(c);
-		Assert.assertNull(tc.getInt());
+		assertNull(tc.getInt());
 		tc.setInt(c);
-		Assert.assertEquals(cc, Integer.valueOf(tc.getInt()));
+		assertEquals(cc, Integer.valueOf(tc.getInt()));
 		tc.setInt(0);
-		Assert.assertTrue(!cc.equals(tc.getInt()));
+		assertTrue(!cc.equals(tc.getInt()));
 		tc.setInt(cc);
-		Assert.assertEquals(cc, Integer.valueOf(tc.getInt()));
+		assertEquals(cc, Integer.valueOf(tc.getInt()));
 	}
 
 	@Test
@@ -191,11 +194,11 @@ public class SingleValueMixedObjectEntityTests
 		final long c = 3;
 		final Long cc = new Long(c);
 		tc.setL(c);
-		Assert.assertEquals(cc, Long.valueOf(tc.getL()));
+		assertEquals(cc, Long.valueOf(tc.getL()));
 		tc.setL(0L);
-		Assert.assertTrue(!cc.equals(tc.getL()));
+		assertTrue(!cc.equals(tc.getL()));
 		tc.setL(cc);
-		Assert.assertEquals(cc, Long.valueOf(tc.getL()));
+		assertEquals(cc, Long.valueOf(tc.getL()));
 	}
 
 	@Test
@@ -203,13 +206,13 @@ public class SingleValueMixedObjectEntityTests
 	{
 		final long c = 3;
 		final Long cc = new Long(c);
-		Assert.assertNull(tc.getLng());
+		assertNull(tc.getLng());
 		tc.setLng(c);
-		Assert.assertEquals(cc, Long.valueOf(tc.getLng()));
+		assertEquals(cc, Long.valueOf(tc.getLng()));
 		tc.setLng(0L);
-		Assert.assertTrue(!cc.equals(tc.getLng()));
+		assertTrue(!cc.equals(tc.getLng()));
 		tc.setLng(cc);
-		Assert.assertEquals(cc, Long.valueOf(tc.getLng()));
+		assertEquals(cc, Long.valueOf(tc.getLng()));
 	}
 
 }

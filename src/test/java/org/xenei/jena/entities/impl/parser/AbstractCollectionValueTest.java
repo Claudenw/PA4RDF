@@ -8,8 +8,7 @@ import java.util.List;
 import java.util.Queue;
 import java.util.Set;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.xenei.jena.entities.EntityManagerFactory;
 import org.xenei.jena.entities.impl.ObjectHandler;
 import org.xenei.jena.entities.impl.PredicateInfoImpl;
@@ -18,6 +17,8 @@ import org.xenei.jena.entities.impl.handlers.LiteralHandler;
 import org.xenei.jena.entities.impl.handlers.ResourceHandler;
 import org.xenei.jena.entities.impl.handlers.UriHandler;
 import org.xenei.jena.entities.testing.iface.TestInterface;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public abstract class AbstractCollectionValueTest extends
 		BaseAbstractParserTest
@@ -39,22 +40,22 @@ public abstract class AbstractCollectionValueTest extends
 
 		final ObjectHandler handler = new LiteralHandler(TypeMapper
 				.getInstance().getTypeByClass(Boolean.class));
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals("addBool", pi.getMethodName());
-		Assert.assertEquals(Boolean.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "bool",
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals("addBool", pi.getMethodName());
+		assertEquals(Boolean.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "bool",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("removeBool", Boolean.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
 
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals("removeBool", pi.getMethodName());
-		Assert.assertEquals(Boolean.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "bool",
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals("removeBool", pi.getMethodName());
+		assertEquals(Boolean.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "bool",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 	}
 
@@ -66,39 +67,39 @@ public abstract class AbstractCollectionValueTest extends
 
 		final ObjectHandler handler = new LiteralHandler(TypeMapper
 				.getInstance().getTypeByClass(Character.class));
-		Assert.assertEquals("getChar", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(List.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "char",
+		assertEquals("getChar", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(List.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "char",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("addChar", Character.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("addChar", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(Character.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "char",
+		assertEquals("addChar", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(Character.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "char",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("removeChar", Character.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("removeChar", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(Character.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "char",
+		assertEquals("removeChar", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(Character.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "char",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("hasChar", Character.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("hasChar", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(Character.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "char",
+		assertEquals("hasChar", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(Character.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "char",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 	}
 
@@ -110,40 +111,40 @@ public abstract class AbstractCollectionValueTest extends
 
 		final ObjectHandler handler = new LiteralHandler(TypeMapper
 				.getInstance().getTypeByClass(Double.class));
-		Assert.assertEquals("getDbl", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(Queue.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "dbl",
+		assertEquals("getDbl", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(Queue.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "dbl",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("addDbl", Double.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("addDbl", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(Double.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "dbl",
+		assertEquals("addDbl", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(Double.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "dbl",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("removeDbl", Double.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
 
-		Assert.assertEquals("removeDbl", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(Double.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "dbl",
+		assertEquals("removeDbl", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(Double.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "dbl",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("hasDbl", Double.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("hasDbl", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(Double.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "dbl",
+		assertEquals("hasDbl", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(Double.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "dbl",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 	}
 
@@ -153,42 +154,42 @@ public abstract class AbstractCollectionValueTest extends
 		Method m = classUnderTest.getMethod("getEnt");
 		PredicateInfoImpl pi = (PredicateInfoImpl) parser.parse(m);
 
-		Assert.assertEquals("getEnt", pi.getMethodName());
+		assertEquals("getEnt", pi.getMethodName());
 		final ObjectHandler handler = new EntityHandler(
 				EntityManagerFactory.getEntityManager(), TestInterface.class);
 
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(Queue.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "ent",
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(Queue.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "ent",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("addEnt", TestInterface.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("addEnt", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(TestInterface.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "ent",
+		assertEquals("addEnt", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(TestInterface.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "ent",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("removeEnt", TestInterface.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("removeEnt", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(TestInterface.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "ent",
+		assertEquals("removeEnt", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(TestInterface.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "ent",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("hasEnt", TestInterface.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("hasEnt", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(TestInterface.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "ent",
+		assertEquals("hasEnt", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(TestInterface.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "ent",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 	}
 
 	@Test
@@ -199,39 +200,39 @@ public abstract class AbstractCollectionValueTest extends
 		final ObjectHandler handler = new LiteralHandler(TypeMapper
 				.getInstance().getTypeByClass(Float.class));
 
-		Assert.assertEquals("getFlt", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(Set.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "flt",
+		assertEquals("getFlt", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(Set.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "flt",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("addFlt", Float.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("addFlt", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(Float.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "flt",
+		assertEquals("addFlt", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(Float.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "flt",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("removeFlt", Float.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("removeFlt", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(Float.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "flt",
+		assertEquals("removeFlt", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(Float.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "flt",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("hasFlt", Float.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("hasFlt", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(Float.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "flt",
+		assertEquals("hasFlt", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(Float.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "flt",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 	}
 
 	@Test
@@ -242,39 +243,39 @@ public abstract class AbstractCollectionValueTest extends
 		final ObjectHandler handler = new LiteralHandler(TypeMapper
 				.getInstance().getTypeByClass(Integer.class));
 
-		Assert.assertEquals("getInt", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(Queue.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "int",
+		assertEquals("getInt", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(Queue.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "int",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("addInt", Integer.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("addInt", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(Integer.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "int",
+		assertEquals("addInt", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(Integer.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "int",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("removeInt", Integer.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("removeInt", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(Integer.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "int",
+		assertEquals("removeInt", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(Integer.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "int",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("hasInt", Integer.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("hasInt", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(Integer.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "int",
+		assertEquals("hasInt", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(Integer.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "int",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 	}
 
 	@Test
@@ -285,39 +286,39 @@ public abstract class AbstractCollectionValueTest extends
 		final ObjectHandler handler = new LiteralHandler(TypeMapper
 				.getInstance().getTypeByClass(Long.class));
 
-		Assert.assertEquals("getLng", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(List.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "lng",
+		assertEquals("getLng", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(List.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "lng",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("addLng", Long.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("addLng", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(Long.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "lng",
+		assertEquals("addLng", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(Long.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "lng",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("removeLng", Long.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("removeLng", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(Long.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "lng",
+		assertEquals("removeLng", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(Long.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "lng",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("hasLng", Long.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("hasLng", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(Long.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "lng",
+		assertEquals("hasLng", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(Long.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "lng",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 	}
 
@@ -328,39 +329,39 @@ public abstract class AbstractCollectionValueTest extends
 		PredicateInfoImpl pi = (PredicateInfoImpl) parser.parse(m);
 		final ObjectHandler handler = new ResourceHandler();
 
-		Assert.assertEquals("getRDF", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(List.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "rDF",
+		assertEquals("getRDF", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(List.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "rDF",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("addRDF", RDFNode.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("addRDF", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(RDFNode.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "rDF",
+		assertEquals("addRDF", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(RDFNode.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "rDF",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("removeRDF", RDFNode.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("removeRDF", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(RDFNode.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "rDF",
+		assertEquals("removeRDF", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(RDFNode.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "rDF",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("hasRDF", RDFNode.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("hasRDF", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(RDFNode.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "rDF",
+		assertEquals("hasRDF", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(RDFNode.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "rDF",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 	}
 
 	@Test
@@ -371,39 +372,39 @@ public abstract class AbstractCollectionValueTest extends
 		final ObjectHandler handler = new LiteralHandler(TypeMapper
 				.getInstance().getTypeByClass(String.class));
 
-		Assert.assertEquals("getStr", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(Set.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "str",
+		assertEquals("getStr", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(Set.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "str",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("addStr", String.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("addStr", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(String.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "str",
+		assertEquals("addStr", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(String.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "str",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("removeStr", String.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("removeStr", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(String.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "str",
+		assertEquals("removeStr", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(String.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "str",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("hasStr", String.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("hasStr", pi.getMethodName());
-		Assert.assertEquals(handler, pi.getObjectHandler());
-		Assert.assertEquals(String.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "str",
+		assertEquals("hasStr", pi.getMethodName());
+		assertEquals(handler, pi.getObjectHandler());
+		assertEquals(String.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "str",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 	}
 
 	@Test
@@ -414,75 +415,75 @@ public abstract class AbstractCollectionValueTest extends
 		final ObjectHandler resHandler = new ResourceHandler();
 		final ObjectHandler uriHandler = new UriHandler();
 
-		Assert.assertEquals("getU", pi.getMethodName());
-		Assert.assertEquals(resHandler, pi.getObjectHandler());
-		Assert.assertEquals(Set.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "u",
+		assertEquals("getU", pi.getMethodName());
+		assertEquals(resHandler, pi.getObjectHandler());
+		assertEquals(Set.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "u",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("addU", String.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("addU", pi.getMethodName());
-		Assert.assertEquals(uriHandler, pi.getObjectHandler());
-		Assert.assertEquals(String.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "u",
+		assertEquals("addU", pi.getMethodName());
+		assertEquals(uriHandler, pi.getObjectHandler());
+		assertEquals(String.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "u",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("addU", RDFNode.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("addU", pi.getMethodName());
-		Assert.assertEquals(resHandler, pi.getObjectHandler());
-		Assert.assertEquals(RDFNode.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "u",
+		assertEquals("addU", pi.getMethodName());
+		assertEquals(resHandler, pi.getObjectHandler());
+		assertEquals(RDFNode.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "u",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("removeU", RDFNode.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("removeU", pi.getMethodName());
-		Assert.assertEquals(resHandler, pi.getObjectHandler());
-		Assert.assertEquals(RDFNode.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "u",
+		assertEquals("removeU", pi.getMethodName());
+		assertEquals(resHandler, pi.getObjectHandler());
+		assertEquals(RDFNode.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "u",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("removeU", String.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("removeU", pi.getMethodName());
-		Assert.assertEquals(uriHandler, pi.getObjectHandler());
-		Assert.assertEquals(String.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "u",
+		assertEquals("removeU", pi.getMethodName());
+		assertEquals(uriHandler, pi.getObjectHandler());
+		assertEquals(String.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "u",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("hasU", String.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("hasU", pi.getMethodName());
-		Assert.assertEquals(uriHandler, pi.getObjectHandler());
-		Assert.assertEquals(String.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "u",
+		assertEquals("hasU", pi.getMethodName());
+		assertEquals(uriHandler, pi.getObjectHandler());
+		assertEquals(String.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "u",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("hasU", RDFNode.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("hasU", pi.getMethodName());
-		Assert.assertEquals(resHandler, pi.getObjectHandler());
-		Assert.assertEquals(RDFNode.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "u",
+		assertEquals("hasU", pi.getMethodName());
+		assertEquals(resHandler, pi.getObjectHandler());
+		assertEquals(RDFNode.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "u",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("getU2");
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("getU2", pi.getMethodName());
-		Assert.assertEquals(uriHandler, pi.getObjectHandler());
-		Assert.assertEquals(List.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "u",
+		assertEquals("getU2", pi.getMethodName());
+		assertEquals(uriHandler, pi.getObjectHandler());
+		assertEquals(List.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "u",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 	}
 
 	@Test
@@ -493,75 +494,75 @@ public abstract class AbstractCollectionValueTest extends
 		final ObjectHandler resHandler = new ResourceHandler();
 		final ObjectHandler uriHandler = new UriHandler();
 
-		Assert.assertEquals("getU3", pi.getMethodName());
-		Assert.assertEquals(resHandler, pi.getObjectHandler());
-		Assert.assertEquals(Queue.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "u3",
+		assertEquals("getU3", pi.getMethodName());
+		assertEquals(resHandler, pi.getObjectHandler());
+		assertEquals(Queue.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "u3",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("addU3", String.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("addU3", pi.getMethodName());
-		Assert.assertEquals(uriHandler, pi.getObjectHandler());
-		Assert.assertEquals(String.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "u3",
+		assertEquals("addU3", pi.getMethodName());
+		assertEquals(uriHandler, pi.getObjectHandler());
+		assertEquals(String.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "u3",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("addU3", RDFNode.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("addU3", pi.getMethodName());
-		Assert.assertEquals(resHandler, pi.getObjectHandler());
-		Assert.assertEquals(RDFNode.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "u3",
+		assertEquals("addU3", pi.getMethodName());
+		assertEquals(resHandler, pi.getObjectHandler());
+		assertEquals(RDFNode.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "u3",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("removeU3", RDFNode.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("removeU3", pi.getMethodName());
-		Assert.assertEquals(resHandler, pi.getObjectHandler());
-		Assert.assertEquals(RDFNode.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "u3",
+		assertEquals("removeU3", pi.getMethodName());
+		assertEquals(resHandler, pi.getObjectHandler());
+		assertEquals(RDFNode.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "u3",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("removeU3", String.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("removeU3", pi.getMethodName());
-		Assert.assertEquals(uriHandler, pi.getObjectHandler());
-		Assert.assertEquals(String.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "u3",
+		assertEquals("removeU3", pi.getMethodName());
+		assertEquals(uriHandler, pi.getObjectHandler());
+		assertEquals(String.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "u3",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("hasU3", String.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("hasU3", pi.getMethodName());
-		Assert.assertEquals(uriHandler, pi.getObjectHandler());
-		Assert.assertEquals(String.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "u3",
+		assertEquals("hasU3", pi.getMethodName());
+		assertEquals(uriHandler, pi.getObjectHandler());
+		assertEquals(String.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "u3",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("hasU3", RDFNode.class);
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("hasU3", pi.getMethodName());
-		Assert.assertEquals(resHandler, pi.getObjectHandler());
-		Assert.assertEquals(RDFNode.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "u3",
+		assertEquals("hasU3", pi.getMethodName());
+		assertEquals(resHandler, pi.getObjectHandler());
+		assertEquals(RDFNode.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "u3",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 
 		m = classUnderTest.getMethod("getU4");
 		pi = (PredicateInfoImpl) parser.parse(m);
-		Assert.assertEquals("getU4", pi.getMethodName());
-		Assert.assertEquals(uriHandler, pi.getObjectHandler());
-		Assert.assertEquals(Set.class, pi.getValueClass());
-		Assert.assertEquals(AbstractCollectionValueTest.NS + "u3",
+		assertEquals("getU4", pi.getMethodName());
+		assertEquals(uriHandler, pi.getObjectHandler());
+		assertEquals(Set.class, pi.getValueClass());
+		assertEquals(AbstractCollectionValueTest.NS + "u3",
 				pi.getUriString());
-		Assert.assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
+		assertEquals(AbstractCollectionValueTest.NS, pi.getNamespace());
 	}
 
 }

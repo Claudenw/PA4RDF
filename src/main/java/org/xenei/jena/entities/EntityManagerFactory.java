@@ -28,7 +28,7 @@ public class EntityManagerFactory
 	/**
 	 * @return the entity manager
 	 */
-	public static EntityManager getEntityManager()
+	public static synchronized EntityManager getEntityManager()
 	{
 		if (EntityManagerFactory.manager == null)
 		{

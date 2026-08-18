@@ -94,7 +94,11 @@ public class LiteralHandler implements ObjectHandler
 	@Override
 	public Object parseObject( final RDFNode node ) throws DatatypeFormatException
 	{
-		return literalDatatype.parse(node.asLiteral().getLexicalForm());
+		Object result = literalDatatype.parse(node.asLiteral().getLexicalForm());
+		if (result instanceof Integer && literalDatatype.getJavaClass().equals(Long.class)) {
+			return Long.valueOf(((Integer) result).longValue());
+		}
+		return result;
 	}
 
 	@Override

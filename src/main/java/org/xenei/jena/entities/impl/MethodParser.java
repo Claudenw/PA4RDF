@@ -51,14 +51,14 @@ public class MethodParser
 	private class AbstractMethodParser
 	{
 		/**
-		 * parses Predicate annotations and absctract methods.
+		 * parses Predicate annotations and abstract methods.
 		 * 
-		 * @param subjectInfo
-		 *            The subject Info to add data to.
+		 * @param actionType
+		 *            The action type of the method
 		 * @param method
 		 *            The method that is being processed
-		 * @param addCount
-		 *            The count of add methods.
+		 * @param predicate
+		 *            The effective predicate for the method.
 		 * @throws MissingAnnotation
 		 *             If an Predicate annotation is missing.
 		 */
@@ -748,7 +748,6 @@ public class MethodParser
 		// only process if we havn't yet.
 		if (pi == null)
 		{
-			// only process abstract methods and does not have var args
 			if (shouldProcess(method))
 			{
 				// only process if we are not already processing

@@ -17,24 +17,25 @@ package org.xenei.jena.entities;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 
-import org.apache.log4j.PropertyConfigurator;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xenei.jena.entities.impl.EntityManagerImpl;
 import org.xenei.jena.entities.testing.abst.CollectionValueAnnoatedAbst;
 import org.xenei.jena.entities.testing.abst.MultiValueAnnotatedAbst;
 import org.xenei.jena.entities.testing.bad.UnannotatedInterface;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.fail;
 
 public class EntityManagerTest
 {
 
 	private final EntityManager manager = new EntityManagerImpl();
 
-	@Before
+	@BeforeEach
 	public void setup()
 	{
-		PropertyConfigurator.configure("./src/test/resources/log4j.properties");
+		//PropertyConfigurator.configure("./src/test/resources/log4j.properties");
 	}
 
 	@Test
@@ -51,10 +52,10 @@ public class EntityManagerTest
 				MultiValueAnnotatedAbst.class.getName(),
 				CollectionValueAnnoatedAbst.class.getName() });
 		SubjectInfo ci = manager.getSubjectInfo(MultiValueAnnotatedAbst.class);
-		Assert.assertNotNull(ci.getPredicateInfo(MultiValueAnnotatedAbst.class
+		assertNotNull(ci.getPredicateInfo(MultiValueAnnotatedAbst.class
 				.getMethod("getU")));
 		ci = manager.getSubjectInfo(CollectionValueAnnoatedAbst.class);
-		Assert.assertNotNull(ci
+		assertNotNull(ci
 				.getPredicateInfo(CollectionValueAnnoatedAbst.class
 						.getMethod("getU")));
 	}
@@ -64,10 +65,10 @@ public class EntityManagerTest
 	{
 		manager.parseClasses(new String[] { "org.xenei.jena.entities.testing.abst" });
 		SubjectInfo ci = manager.getSubjectInfo(MultiValueAnnotatedAbst.class);
-		Assert.assertNotNull(ci.getPredicateInfo(MultiValueAnnotatedAbst.class
+		assertNotNull(ci.getPredicateInfo(MultiValueAnnotatedAbst.class
 				.getMethod("getU")));
 		ci = manager.getSubjectInfo(CollectionValueAnnoatedAbst.class);
-		Assert.assertNotNull(ci
+		assertNotNull(ci
 				.getPredicateInfo(CollectionValueAnnoatedAbst.class
 						.getMethod("getU")));
 	}
@@ -82,7 +83,7 @@ public class EntityManagerTest
 					model.createResource(),
 					org.xenei.jena.entities.testing.iface.SimpleInterface.class,
 					UnannotatedInterface.class);
-			Assert.fail("Should have thrown InvokerException");
+			fail("Should have thrown InvokerException");
 		}
 		catch (final MissingAnnotation e)
 		{

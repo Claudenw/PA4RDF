@@ -4,12 +4,15 @@ import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.Resource;
 
-import org.apache.log4j.PropertyConfigurator;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xenei.jena.entities.testing.bad.UnannotatedInterface;
 import org.xenei.jena.entities.testing.iface.TwoValueSimpleInterface;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.fail;
 
 public class DirectInheritanceTest
 {
@@ -19,10 +22,10 @@ public class DirectInheritanceTest
 	private TwoValueSimpleInterface theInstance;
 	private Resource r;
 
-	@Before
+	@BeforeEach
 	public void setup() throws MissingAnnotation
 	{
-		PropertyConfigurator.configure("./src/test/resources/log4j.properties");
+		//PropertyConfigurator.configure("./src/test/resources/log4j.properties");
 		m = ModelFactory.createDefaultModel();
 		r = m.createResource("http://localhost/DirectInheritanceTest");
 		theInstance = manager.read(r, TwoValueSimpleInterface.class);
@@ -32,11 +35,11 @@ public class DirectInheritanceTest
 	public void testEmptyIsNull()
 	{
 		theInstance.setZ("foo");
-		Assert.assertNotNull(theInstance.getZ());
-		Assert.assertEquals("foo", theInstance.getZ());
+		assertNotNull(theInstance.getZ());
+		assertEquals("foo", theInstance.getZ());
 
 		theInstance.setZ("");
-		Assert.assertNull(theInstance.getZ());
+		assertNull(theInstance.getZ());
 
 	}
 
@@ -46,7 +49,7 @@ public class DirectInheritanceTest
 		try
 		{
 			manager.read(r, UnannotatedInterface.class);
-			Assert.fail("Should have thrown MissingAnnotation");
+			fail("Should have thrown MissingAnnotation");
 		}
 		catch (final MissingAnnotation e)
 		{
@@ -60,14 +63,14 @@ public class DirectInheritanceTest
 	 * public void testResourceAncestorMethods()
 	 * {
 	 * 
-	 * Assert.assertEquals(r.getModel(), theInstance.getModel());
+	 * assertEquals(r.getModel(), theInstance.getModel());
 	 * 
 	 * }
 	 * 
 	 * @Test
 	 * public void testResourceMethods()
 	 * {
-	 * Assert.assertEquals(r.getURI(), theInstance.getURI());
+	 * assertEquals(r.getURI(), theInstance.getURI());
 	 * }
 	 */
 }

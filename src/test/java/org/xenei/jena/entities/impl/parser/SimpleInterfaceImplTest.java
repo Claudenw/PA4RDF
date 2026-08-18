@@ -2,11 +2,14 @@ package org.xenei.jena.entities.impl.parser;
 
 import java.lang.reflect.Method;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.xenei.jena.entities.PredicateInfo;
 import org.xenei.jena.entities.impl.ActionType;
 import org.xenei.jena.entities.testing.impl.SimpleInterfaceImpl;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class SimpleInterfaceImplTest extends AbstractSimpleTest
 {
@@ -20,13 +23,13 @@ public class SimpleInterfaceImplTest extends AbstractSimpleTest
 	{
 		final Method m = classUnderTest.getMethod("getX");
 		final PredicateInfo pi = parser.parse(m);
-		Assert.assertNotNull("getX not parsed", pi);
-		Assert.assertEquals(ActionType.GETTER, pi.getActionType());
-		Assert.assertEquals("getX", pi.getMethodName());
-		Assert.assertEquals("http://example.com/", pi.getNamespace());
-		Assert.assertEquals("http://example.com/x", pi.getUriString());
-		Assert.assertEquals(String.class, pi.getValueClass());
-		Assert.assertFalse( pi.getPostExec().isEmpty());
+		assertNotNull(pi, "getX not parsed");
+		assertEquals(ActionType.GETTER, pi.getActionType());
+		assertEquals("getX", pi.getMethodName());
+		assertEquals("http://example.com/", pi.getNamespace());
+		assertEquals("http://example.com/x", pi.getUriString());
+		assertEquals(String.class, pi.getValueClass());
+		assertFalse( pi.getPostExec().isEmpty());
 
 	}
 }

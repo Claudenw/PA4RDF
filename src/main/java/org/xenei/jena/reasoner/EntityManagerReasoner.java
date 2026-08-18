@@ -7,7 +7,6 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
-import org.apache.jena.graph.Capabilities;
 import org.apache.jena.graph.Graph;
 import org.apache.jena.graph.Node;
 import org.apache.jena.graph.Triple;
@@ -170,12 +169,6 @@ public class EntityManagerReasoner implements Reasoner, EntityManager.Listener
 	public boolean supportsProperty(Property property)
 	{
 		return false;
-	}
-
-	@Override
-	public Capabilities getGraphCapabilities()
-	{
-		return Graph.emptyGraph.getCapabilities();
 	}
 
 	@Override

@@ -14,16 +14,24 @@
  */
 package org.xenei.jena.entities.impl;
 
+import net.bytebuddy.ByteBuddy;
+import net.bytebuddy.implementation.FixedValue;
+import net.bytebuddy.implementation.Implementation;
+import net.bytebuddy.implementation.InvocationHandlerAdapter;
+import net.bytebuddy.matcher.ElementMatcher;
+import net.bytebuddy.matcher.ElementMatchers;
 import org.apache.jena.datatypes.RDFDatatype;
 import org.apache.jena.datatypes.TypeMapper;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.sys.JenaSystem;
 import org.apache.jena.vocabulary.RDF;
 
 import java.io.File;
 import java.io.IOException;
 import java.lang.ref.WeakReference;
+import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.net.URL;
@@ -42,13 +50,11 @@ import java.util.Set;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
-import net.sf.cglib.proxy.Enhancer;
-import net.sf.cglib.proxy.MethodInterceptor;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xenei.jena.entities.EntityManager;
 import org.xenei.jena.entities.MissingAnnotation;
+import org.xenei.jena.entities.PredicateInfo;
 import org.xenei.jena.entities.ResourceWrapper;
 import org.xenei.jena.entities.SubjectInfo;
 import org.xenei.jena.entities.annotations.Predicate;
@@ -72,6 +78,7 @@ public class EntityManagerImpl implements EntityManager
 
 	static
 	{
+		JenaSystem.init();
 		registerTypes();
 	}
 	
@@ -619,10 +626,6 @@ public class EntityManagerImpl implements EntityManager
 		SubjectInfoImpl subjectInfo;
 		subjectInfo = parse(primaryClass);
 
-		if (primaryClass.isInterface())
-		{
-			classes.add(primaryClass);
-		}
 		for (final Class<?> cla : secondaryClasses)
 		{
 			if (!classes.contains(cla))
@@ -636,19 +639,27 @@ public class EntityManagerImpl implements EntityManager
 			classes.add(ResourceWrapper.class);
 		}
 		subjectInfo.validate(classes);
-		final MethodInterceptor interceptor = new ResourceEntityProxy(this,
+		final InvocationHandler invocationHandler = new ResourceEntityProxy(this,
 				getResource(source), subjectInfo);
-		final Class<?>[] classArray = new Class<?>[classes.size()];
 
-		final Enhancer e = new Enhancer();
-		if (!primaryClass.isInterface())
-		{
-			e.setSuperclass(primaryClass);
-		}
-		e.setInterfaces(classes.toArray(classArray));
-		e.setCallback(interceptor);
-		return (T) e.create();
-	}
+		ElementMatcher elementMatcher = ElementMatchers.isAbstract()
+				.or(ElementMatchers.anyOf(ResourceEntityProxy.EQUALS, ResourceEntityProxy.HASH_CODE, ResourceEntityProxy.TO_STRING))
+				.or(ElementMatchers.isAnnotatedWith(Predicate.class));
+
+		Class<?> dynamicType = new ByteBuddy()
+				.subclass(primaryClass)
+				.implement(classes)
+				.method(elementMatcher)
+				.intercept(InvocationHandlerAdapter.of(invocationHandler))
+				.make()
+				.load(getClass().getClassLoader())
+				.getLoaded();
+		try {
+			return (T) dynamicType.getDeclaredConstructor().newInstance();
+		} catch (InvocationTargetException | NoSuchMethodException | InstantiationException | IllegalAccessException e) {
+            throw new IllegalArgumentException(e);
+        }
+    }
 
 	/**
 	 * Since the EntityManger implements the manager as a live data read against
@@ -737,7 +748,6 @@ public class EntityManagerImpl implements EntityManager
 					{
 						throw new RuntimeException(e);
 					}
-
 				}
 			}
 		}

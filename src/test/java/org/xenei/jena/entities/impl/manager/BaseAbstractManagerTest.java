@@ -4,15 +4,16 @@ import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.Resource;
 
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.xenei.jena.entities.EntityManager;
 import org.xenei.jena.entities.MissingAnnotation;
 import org.xenei.jena.entities.ResourceWrapper;
 import org.xenei.jena.entities.impl.EntityManagerImpl;
 import org.xenei.jena.entities.impl.SubjectInfoImpl;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 abstract public class BaseAbstractManagerTest
 {
@@ -27,14 +28,14 @@ abstract public class BaseAbstractManagerTest
 		this.classUnderTest = classUnderTest;
 	}
 
-	@Before
+	@BeforeEach
 	public void setup() throws MissingAnnotation
 	{
 		model = ModelFactory.createDefaultModel();
 		subjectInfo = (SubjectInfoImpl) manager.getSubjectInfo(classUnderTest);
 	}
 
-	@After
+	@AfterEach
 	public void teardown()
 	{
 		model.close();
@@ -56,7 +57,7 @@ abstract public class BaseAbstractManagerTest
 		{
 			r2 = (Resource) o;
 		}
-		Assert.assertEquals(r, r2);
+		assertEquals(r, r2);
 	}
 
 }

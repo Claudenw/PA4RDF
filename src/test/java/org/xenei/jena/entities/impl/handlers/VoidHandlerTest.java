@@ -2,9 +2,14 @@ package org.xenei.jena.entities.impl.handlers;
 
 import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.ResourceFactory;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class VoidHandlerTest implements HandlerTestInterface
 {
@@ -12,7 +17,7 @@ public class VoidHandlerTest implements HandlerTestInterface
 	RDFNode node;
 	Integer instance;
 
-	@Before
+	@BeforeEach
 	public void setup()
 	{
 		handler = new VoidHandler();
@@ -25,24 +30,24 @@ public class VoidHandlerTest implements HandlerTestInterface
 	public void testCreateRDFNode()
 	{
 		final RDFNode n = handler.createRDFNode(Integer.valueOf(5));
-		Assert.assertNull(n);
+		assertNull(n);
 	}
 	
 	@Override
 	public void testCreateRDFNode_Null() {
 		final RDFNode n = handler.createRDFNode( null );
-		Assert.assertNull(n);
+		assertNull(n);
 	}
 
 	@Override
 	@Test
 	public void testIsEmpty()
 	{
-		Assert.assertTrue(handler.isEmpty(null));
-		Assert.assertTrue(handler.isEmpty(instance));
-		Assert.assertTrue(handler.isEmpty(""));
-		Assert.assertTrue(handler.isEmpty(" "));
-		Assert.assertTrue(handler.isEmpty("foo"));
+		assertTrue(handler.isEmpty(null));
+		assertTrue(handler.isEmpty(instance));
+		assertTrue(handler.isEmpty(""));
+		assertTrue(handler.isEmpty(" "));
+		assertTrue(handler.isEmpty("foo"));
 
 	}
 
@@ -51,6 +56,6 @@ public class VoidHandlerTest implements HandlerTestInterface
 	public void testParseObject()
 	{
 		final Object o = handler.parseObject(node);
-		Assert.assertNull(o);
+		assertNull(o);
 	}
 }

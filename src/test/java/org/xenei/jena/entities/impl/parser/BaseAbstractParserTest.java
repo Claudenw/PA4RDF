@@ -4,8 +4,8 @@ import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.junit.After;
-import org.junit.Before;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.xenei.jena.entities.EntityManagerFactory;
 import org.xenei.jena.entities.impl.ActionType;
 import org.xenei.jena.entities.impl.MethodParser;
@@ -61,7 +61,7 @@ abstract public class BaseAbstractParserTest
 		return false;
 	}
 
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception
 	{
 		subjectInfo = new SubjectInfoImpl(classUnderTest);
@@ -71,7 +71,7 @@ abstract public class BaseAbstractParserTest
 				subjectInfo, addCount);
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() throws Exception
 	{
 	}

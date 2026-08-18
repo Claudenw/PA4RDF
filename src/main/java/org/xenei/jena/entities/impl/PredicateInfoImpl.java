@@ -407,41 +407,28 @@ public class PredicateInfoImpl implements PredicateInfo
 		}
 	}
 
-	private Object execReadSingle( final Resource resource, final Property p )
-	{
-		try
-		{
+	private Object execReadSingle( final Resource resource, final Property p ) {
+		try {
 			resource.getModel().enterCriticalSection(Lock.READ);
 
-			final StmtIterator iter = resource.listProperties(p);
 			final Object retval = null;
-			try
-			{
-				if (iter.hasNext())
-				{
-					final Statement s = iter.next();
-					return objectHandler.parseObject(s.getObject());
-				}
-			}
-			finally
-			{
-				iter.close();
-			}
-			if (retval == null)
-			{
-				if (concreteType.isPrimitive())
-				{
-					throw new NullPointerException(
-							String.format(
-									"Null valueClass (%s) was assigned to a variable of primitive type: %s",
-									this.methodName, concreteType));
-				}
 
+			final Statement s = resource.getProperty(p);
+			if (s != null) {
+				Object o = objectHandler.parseObject(s.getObject());
+				return o;
 			}
-			return retval;
-		}
-		finally
-		{
+
+			// null value here
+			if (concreteType.isPrimitive()) {
+				throw new NullPointerException(
+						String.format(
+								"Null valueClass (%s) was assigned to a variable of primitive type: %s",
+								this.methodName, concreteType));
+			}
+
+			return null;
+		} finally {
 			resource.getModel().leaveCriticalSection();
 		}
 	}

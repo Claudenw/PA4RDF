@@ -26,19 +26,19 @@ public enum ActionType
 	/**
 	 * Indicates a method that gets a value
 	 */
-	GETTER(),
+	GETTER,
 	/**
 	 * Indicates a method that sets a value
 	 */
-	SETTER(),
+	SETTER,
 	/**
 	 * Indicates a method that removes a value
 	 */
-	REMOVER(),
+	REMOVER,
 	/**
 	 * Indicates a method that checks for the existance of a value
 	 */
-	EXISTENTIAL();
+	EXISTENTIAL;
 
 	public static boolean isMultiple( final Method m )
 	{
@@ -68,7 +68,7 @@ public enum ActionType
 	 * remaining portion of the name will define the local name for the
 	 * predicate. @see @link{ org.xenei.jena.annotations.Predicate }
 	 * 
-	 * <table summary="List of function prefixes and ActionType mappings">
+	 * <table>
 	 * <tr>
 	 * <th>Function prefix</th>
 	 * <th>ActionType</th>

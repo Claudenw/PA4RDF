@@ -4,13 +4,15 @@ import org.apache.jena.rdf.model.RDFNode;
 
 import java.lang.reflect.Method;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.xenei.jena.entities.PredicateInfo;
 import org.xenei.jena.entities.impl.ActionType;
 import org.xenei.jena.entities.impl.PredicateInfoImpl;
 import org.xenei.jena.entities.impl.handlers.ResourceHandler;
 import org.xenei.jena.entities.impl.handlers.UriHandler;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public abstract class AbstractSimpleURITest extends BaseAbstractParserTest
 {
@@ -24,12 +26,12 @@ public abstract class AbstractSimpleURITest extends BaseAbstractParserTest
 	{
 		final Method m = classUnderTest.getMethod("getU");
 		final PredicateInfo pi = parser.parse(m);
-		Assert.assertNotNull("getU not parsed", pi);
-		Assert.assertEquals(ActionType.GETTER, pi.getActionType());
-		Assert.assertEquals("getU", pi.getMethodName());
-		Assert.assertEquals("http://example.com/", pi.getNamespace());
-		Assert.assertEquals("http://example.com/u", pi.getUriString());
-		Assert.assertEquals(RDFNode.class, pi.getValueClass());
+		assertNotNull(pi, "getU not parsed");
+		assertEquals(ActionType.GETTER, pi.getActionType());
+		assertEquals("getU", pi.getMethodName());
+		assertEquals("http://example.com/", pi.getNamespace());
+		assertEquals("http://example.com/u", pi.getUriString());
+		assertEquals(RDFNode.class, pi.getValueClass());
 	}
 
 	@Test
@@ -37,12 +39,12 @@ public abstract class AbstractSimpleURITest extends BaseAbstractParserTest
 	{
 		final Method m = classUnderTest.getMethod("hasU");
 		final PredicateInfo pi = parser.parse(m);
-		Assert.assertNotNull("hasU not parsed", pi);
-		Assert.assertEquals(ActionType.EXISTENTIAL, pi.getActionType());
-		Assert.assertEquals("hasU", pi.getMethodName());
-		Assert.assertEquals("http://example.com/", pi.getNamespace());
-		Assert.assertEquals("http://example.com/u", pi.getUriString());
-		Assert.assertEquals(boolean.class, pi.getValueClass());
+		assertNotNull(pi, "hasU not parsed");
+		assertEquals(ActionType.EXISTENTIAL, pi.getActionType());
+		assertEquals("hasU", pi.getMethodName());
+		assertEquals("http://example.com/", pi.getNamespace());
+		assertEquals("http://example.com/u", pi.getUriString());
+		assertEquals(boolean.class, pi.getValueClass());
 
 	}
 
@@ -51,12 +53,12 @@ public abstract class AbstractSimpleURITest extends BaseAbstractParserTest
 	{
 		final Method m = classUnderTest.getMethod("removeU");
 		final PredicateInfo pi = parser.parse(m);
-		Assert.assertNotNull("removeU not parsed", pi);
-		Assert.assertEquals(ActionType.REMOVER, pi.getActionType());
-		Assert.assertEquals("removeU", pi.getMethodName());
-		Assert.assertEquals("http://example.com/", pi.getNamespace());
-		Assert.assertEquals("http://example.com/u", pi.getUriString());
-		Assert.assertEquals(null, pi.getValueClass());
+		assertNotNull(pi, "removeU not parsed");
+		assertEquals(ActionType.REMOVER, pi.getActionType());
+		assertEquals("removeU", pi.getMethodName());
+		assertEquals("http://example.com/", pi.getNamespace());
+		assertEquals("http://example.com/u", pi.getUriString());
+		assertEquals(null, pi.getValueClass());
 
 	}
 
@@ -65,48 +67,48 @@ public abstract class AbstractSimpleURITest extends BaseAbstractParserTest
 	{
 		final Method m = classUnderTest.getMethod("setU", String.class);
 		PredicateInfo pi = parser.parse(m);
-		Assert.assertNotNull("setU( String ) not parsed", pi);
-		Assert.assertEquals(ActionType.SETTER, pi.getActionType());
-		Assert.assertEquals("setU", pi.getMethodName());
-		Assert.assertEquals("http://example.com/", pi.getNamespace());
-		Assert.assertEquals("http://example.com/u", pi.getUriString());
-		Assert.assertEquals(UriHandler.class, ((PredicateInfoImpl) pi)
+		assertNotNull(pi, "setU( String ) not parsed");
+		assertEquals(ActionType.SETTER, pi.getActionType());
+		assertEquals("setU", pi.getMethodName());
+		assertEquals("http://example.com/", pi.getNamespace());
+		assertEquals("http://example.com/u", pi.getUriString());
+		assertEquals(UriHandler.class, ((PredicateInfoImpl) pi)
 				.getObjectHandler().getClass());
-		Assert.assertEquals(String.class, pi.getValueClass());
+		assertEquals(String.class, pi.getValueClass());
 
 		pi = subjectInfo.getPredicateInfo(classUnderTest.getMethod("setU",
 				RDFNode.class));
-		Assert.assertNotNull("setU( RDFNode ) not parsed", pi);
-		Assert.assertEquals(ActionType.SETTER, pi.getActionType());
-		Assert.assertEquals("setU", pi.getMethodName());
-		Assert.assertEquals("http://example.com/", pi.getNamespace());
-		Assert.assertEquals("http://example.com/u", pi.getUriString());
-		Assert.assertEquals(RDFNode.class, pi.getValueClass());
+		assertNotNull(pi, "setU( RDFNode ) not parsed");
+		assertEquals(ActionType.SETTER, pi.getActionType());
+		assertEquals("setU", pi.getMethodName());
+		assertEquals("http://example.com/", pi.getNamespace());
+		assertEquals("http://example.com/u", pi.getUriString());
+		assertEquals(RDFNode.class, pi.getValueClass());
 
 		pi = subjectInfo.getPredicateInfo(classUnderTest.getMethod("getU"));
-		Assert.assertNotNull("getU not parsed", pi);
-		Assert.assertEquals(ActionType.GETTER, pi.getActionType());
-		Assert.assertEquals("getU", pi.getMethodName());
-		Assert.assertEquals("http://example.com/", pi.getNamespace());
-		Assert.assertEquals("http://example.com/u", pi.getUriString());
-		Assert.assertEquals(ResourceHandler.class, ((PredicateInfoImpl) pi)
+		assertNotNull(pi, "getU not parsed");
+		assertEquals(ActionType.GETTER, pi.getActionType());
+		assertEquals("getU", pi.getMethodName());
+		assertEquals("http://example.com/", pi.getNamespace());
+		assertEquals("http://example.com/u", pi.getUriString());
+		assertEquals(ResourceHandler.class, ((PredicateInfoImpl) pi)
 				.getObjectHandler().getClass());
-		Assert.assertEquals(RDFNode.class, pi.getValueClass());
+		assertEquals(RDFNode.class, pi.getValueClass());
 
 		pi = subjectInfo.getPredicateInfo(classUnderTest.getMethod("hasU"));
-		Assert.assertNotNull("hasU not parsed", pi);
-		Assert.assertEquals(ActionType.EXISTENTIAL, pi.getActionType());
-		Assert.assertEquals("hasU", pi.getMethodName());
-		Assert.assertEquals("http://example.com/", pi.getNamespace());
-		Assert.assertEquals("http://example.com/u", pi.getUriString());
-		Assert.assertEquals(boolean.class, pi.getValueClass());
+		assertNotNull(pi, "hasU not parsed");
+		assertEquals(ActionType.EXISTENTIAL, pi.getActionType());
+		assertEquals("hasU", pi.getMethodName());
+		assertEquals("http://example.com/", pi.getNamespace());
+		assertEquals("http://example.com/u", pi.getUriString());
+		assertEquals(boolean.class, pi.getValueClass());
 
 		pi = subjectInfo.getPredicateInfo(classUnderTest.getMethod("removeU"));
-		Assert.assertNotNull("removeU not parsed", pi);
-		Assert.assertEquals(ActionType.REMOVER, pi.getActionType());
-		Assert.assertEquals("removeU", pi.getMethodName());
-		Assert.assertEquals("http://example.com/", pi.getNamespace());
-		Assert.assertEquals("http://example.com/u", pi.getUriString());
-		Assert.assertEquals(null, pi.getValueClass());
+		assertNotNull(pi, "removeU not parsed");
+		assertEquals(ActionType.REMOVER, pi.getActionType());
+		assertEquals("removeU", pi.getMethodName());
+		assertEquals("http://example.com/", pi.getNamespace());
+		assertEquals("http://example.com/u", pi.getUriString());
+		assertEquals(null, pi.getValueClass());
 	}
 }

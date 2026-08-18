@@ -16,11 +16,9 @@ package org.xenei.jena.entities.impl;
 
 import org.apache.jena.rdf.model.Resource;
 
+import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
-
-import net.sf.cglib.proxy.MethodInterceptor;
-import net.sf.cglib.proxy.MethodProxy;
 
 import org.apache.commons.proxy.exception.InvokerException;
 import org.xenei.jena.entities.EntityManager;
@@ -35,11 +33,30 @@ import org.xenei.jena.entities.annotations.Predicate;
  * This method intercepts the annotated entity methods as well as the
  * ResourceWrapper.getResource() method.
  */
-public class ResourceEntityProxy implements MethodInterceptor // Invoker
+public class ResourceEntityProxy implements InvocationHandler
 {
+	final static Method EQUALS;
+	final static Method HASH_CODE;
+	final static Method TO_STRING;
+	private final static Method GET_RESOURCE;
+	private final static Method GET_ENTITY_MANAGER;
+	private final static Method GET_SUBJECT_INFO;
 	private final Resource resource;
 	private final SubjectInfo subjectInfo;
 	private final EntityManager entityManager;
+
+	static {
+		try {
+			EQUALS = Object.class.getMethod("equals", Object.class);
+			HASH_CODE = Object.class.getMethod("hashCode");
+			TO_STRING = Object.class.getMethod("toString");
+			GET_RESOURCE = ResourceWrapper.class.getMethod("getResource");
+			GET_ENTITY_MANAGER = ResourceWrapper.class.getMethod("getEntityManager");
+			GET_SUBJECT_INFO = ResourceWrapper.class.getMethod("getSubjectInfo");
+		} catch (NoSuchMethodException e) {
+			throw new ExceptionInInitializerError(e);
+		}
+	}
 
 	/**
 	 * The constructor
@@ -63,45 +80,34 @@ public class ResourceEntityProxy implements MethodInterceptor // Invoker
 	 * Invokes an method on the proxy.
 	 */
 	@Override
-	public Object intercept( final Object obj, final Method m,
-			final Object[] args, final MethodProxy proxy ) throws Throwable
+	public Object invoke( final Object obj, final Method m,
+			final Object[] args) throws Throwable
 	{
-		// handle the cases where the method is not abstract
-		if (!Modifier.isAbstract(m.getModifiers()))
-		{
-			return interceptNonAbstract(obj, m, args, proxy);
-		}
-		else
-		{
-			return interceptAnnotated(obj, m, args, proxy);
-		}
+		return Modifier.isAbstract(m.getModifiers()) ?
+				interceptAbstract(obj, m, args) :
+				interceptNonAbstract(obj, m, args);
+
 	}
 
-	private Object interceptAnnotated( final Object obj, final Method m,
-			final Object[] args, final MethodProxy proxy ) throws Throwable
+	private Object interceptAbstract(final Object obj, final Method m,
+	                                 final Object[] args) throws Throwable
 	{
 
 		/* handle the resource wrapper method calls. */
 		// if (ResourceEntityProxy.GET_RESOURCE.equals(m))
-		if (m.getName().equals("getResource")
-				&& (m.getParameterTypes().length == 0)
-				&& (m.getReturnType() == Resource.class))
+		if (GET_RESOURCE.equals(m))
 		{
 			return resource;
 		}
 
 		
 		// if (ResourceEntityProxy.GET_RESOURCE.equals(m))
-		if (m.getName().equals("getEntityManager")
-				&& (m.getParameterTypes().length == 0)
-				&& (m.getReturnType() == EntityManager.class))
+		if (GET_ENTITY_MANAGER.equals(m))
 		{
 			return entityManager;
 		}
 		
-		if (m.getName().equals("getSubjectInfo")
-				&& (m.getParameterTypes().length == 0)
-				&& (m.getReturnType() == SubjectInfo.class))
+		if (GET_SUBJECT_INFO.equals(m))
 		{
 			return subjectInfo;
 		}
@@ -171,27 +177,26 @@ public class ResourceEntityProxy implements MethodInterceptor // Invoker
 	// override the implementation unless annotatation includes the
 	// update=true value -- not implemented
 	private Object interceptAnnotatedNonAbstract( final Object obj,
-			final Method m, final Object[] args, final MethodProxy proxy,
+			final Method m, final Object[] args,
 			final Predicate p ) throws Throwable
 	{
-		return interceptAnnotated(obj, m, args, proxy);
+		return interceptAbstract(obj, m, args);
 	}
 
 	// handle the cases where the method is not abstract
 	private Object interceptNonAbstract( final Object obj, final Method m,
-			final Object[] args, final MethodProxy proxy ) throws Throwable
+			final Object[] args) throws Throwable
 	{
 		// handle the special case methods
-		if (m.getName().equals("toString") && !m.isVarArgs()
-				&& (m.getParameterTypes().length == 0))
+		if (TO_STRING.equals(m))
 		{
 			return String.format("%s[%s]", subjectInfo.getClass(), resource);
 		}
-		if (m.getName().equals("hashCode"))
+		if (HASH_CODE.equals(m))
 		{
 			return resource.hashCode();
 		}
-		if (m.getName().equals("equals"))
+		if (EQUALS.equals(m))
 		{
 			if (args[0] instanceof ResourceWrapper)
 			{
@@ -208,8 +213,8 @@ public class ResourceEntityProxy implements MethodInterceptor // Invoker
 		final Predicate p = m.getAnnotation(Predicate.class);
 		if (p != null)
 		{
-			return interceptAnnotatedNonAbstract(obj, m, args, proxy, p);
+			return interceptAnnotatedNonAbstract(obj, m, args, p);
 		}
-		return proxy.invokeSuper(obj, args);
+		return m.invoke(obj, args);
 	}
 }
