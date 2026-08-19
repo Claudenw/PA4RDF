@@ -3,7 +3,6 @@ package org.xenei.jena.reasoner;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.stream.Collectors;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.jena.graph.Graph;
@@ -37,10 +36,9 @@ public class EntityManagerReasoner implements Reasoner, EntityManager.Listener {
     SINGLE,
     MULTI,
     CONFLICT
-  };
+  }
 
-  private final Map<Node, MethodType> map =
-      Collections.synchronizedMap(new HashMap<Node, MethodType>());
+  private final Map<Node, MethodType> map = Collections.synchronizedMap(new HashMap<>());
 
   /**
    * Constructor
@@ -58,7 +56,7 @@ public class EntityManagerReasoner implements Reasoner, EntityManager.Listener {
     for (final PredicateInfo pi :
         si.getPredicates().stream()
             .filter(p -> p.getActionType().equals(ActionType.SETTER))
-            .collect(Collectors.toList())) {
+            .toList()) {
       final MethodType typ = map.get(pi.getProperty().asNode());
       if (pi.getMethodName().startsWith("set")) {
         if (typ != null) {

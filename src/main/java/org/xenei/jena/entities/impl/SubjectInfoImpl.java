@@ -43,7 +43,9 @@ public class SubjectInfoImpl implements SubjectInfo {
     if (pi == null) {
       throw new IllegalArgumentException("PredicateInfo may not be null");
     }
-    predicateInfo.computeIfAbsent(pi.getMethodName(), k -> new HashMap<>()).put(pi.getObjectHandler(), pi);
+    predicateInfo
+        .computeIfAbsent(pi.getMethodName(), k -> new HashMap<>())
+        .put(pi.getObjectHandler(), pi);
   }
 
   /*
@@ -216,8 +218,7 @@ public class SubjectInfoImpl implements SubjectInfo {
   }
 
   @Override
-  public void validate(final Collection<Class<?>> iface) {
-  }
+  public void validate(final Collection<Class<?>> iface) {}
 
   @Override
   public Collection<PredicateInfo> getPredicates() {

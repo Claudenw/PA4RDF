@@ -55,7 +55,7 @@ public class TypeChecker {
     try {
       return (Class<?>) clazz.getField("TYPE").get(null);
     } catch (final IllegalArgumentException | SecurityException | IllegalAccessException e) {
-        throw new RuntimeException(e);
+      throw new RuntimeException(e);
     } catch (final NoSuchFieldException e) {
       // expected in some cases
     }

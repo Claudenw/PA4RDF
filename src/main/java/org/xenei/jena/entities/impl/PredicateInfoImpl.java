@@ -118,9 +118,10 @@ public class PredicateInfoImpl implements PredicateInfo {
   public static ObjectHandler getHandler(
       final EntityManager entityManager, final Class<?> returnType, final EffectivePredicate pred) {
     final TypeMapper typeMapper = TypeMapper.getInstance();
-    RDFDatatype dt = (pred != null) && !pred.literalType().isEmpty() ?
-      typeMapper.getSafeTypeByName(pred.literalType())
-              : typeMapper.getTypeByClass(returnType);
+    RDFDatatype dt =
+        (pred != null) && !pred.literalType().isEmpty()
+            ? typeMapper.getSafeTypeByName(pred.literalType())
+            : typeMapper.getTypeByClass(returnType);
     if (dt != null) {
       return new LiteralHandler(dt);
     }
@@ -269,8 +270,7 @@ public class PredicateInfoImpl implements PredicateInfo {
     try {
       final NodeIterator iter = resource.getModel().listObjectsOfProperty(resource, p);
 
-      final ExtendedIterator<Object> oIter =
-          iter.mapWith(objectHandler::parseObject);
+      final ExtendedIterator<Object> oIter = iter.mapWith(objectHandler::parseObject);
       if (List.class.isAssignableFrom(valueClass)) {
         return oIter.toList();
       } else if (Set.class.isAssignableFrom(valueClass)) {
@@ -289,7 +289,10 @@ public class PredicateInfoImpl implements PredicateInfo {
   private ExtendedIterator<?> execReadMultiple(final Resource resource, final Property p) {
     resource.getModel().enterCriticalSection(Lock.READ);
     try {
-      return resource.getModel().listObjectsOfProperty(resource, p).mapWith(objectHandler::parseObject);
+      return resource
+          .getModel()
+          .listObjectsOfProperty(resource, p)
+          .mapWith(objectHandler::parseObject);
     } finally {
       resource.getModel().leaveCriticalSection();
     }

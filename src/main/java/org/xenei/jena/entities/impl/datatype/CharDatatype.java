@@ -27,7 +27,10 @@ public class CharDatatype extends XSDBaseStringType {
     super("string", null);
     try {
       this.javaClass = (Class<?>) Character.class.getField("TYPE").get(null);
-    } catch (final IllegalArgumentException | SecurityException | IllegalAccessException | NoSuchFieldException e) {
+    } catch (final IllegalArgumentException
+        | SecurityException
+        | IllegalAccessException
+        | NoSuchFieldException e) {
       throw new RuntimeException(e);
     }
   }

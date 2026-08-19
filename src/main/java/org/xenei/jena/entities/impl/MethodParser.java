@@ -97,8 +97,10 @@ public class MethodParser {
         final String methodName, final EffectivePredicate parentPredicate, final Class<?> argClass)
         throws MissingAnnotation {
       try {
-        Method method = argClass == null ? subjectInfo.getImplementedClass().getMethod(methodName) :
-        subjectInfo.getImplementedClass().getMethod(methodName, argClass);
+        Method method =
+            argClass == null
+                ? subjectInfo.getImplementedClass().getMethod(methodName)
+                : subjectInfo.getImplementedClass().getMethod(methodName, argClass);
         MethodParser.this.parse(method, parentPredicate);
       } catch (final NoSuchMethodException e) {
         // do nothing
@@ -588,7 +590,7 @@ public class MethodParser {
           final Method m2 = parseStack.pop();
           if (method != m2) {
             throw new IllegalStateException(
-                    String.format("Parsing stack out of sync: expected %s got %s", method, m2));
+                String.format("Parsing stack out of sync: expected %s got %s", method, m2));
           }
         }
       }
@@ -639,6 +641,8 @@ public class MethodParser {
    * @return true if the method should be parsed
    */
   private boolean shouldProcess(final Method method) {
-    return !method.isVarArgs() && (Modifier.isAbstract(method.getModifiers()) || (method.getAnnotation(Predicate.class) != null));
+    return !method.isVarArgs()
+        && (Modifier.isAbstract(method.getModifiers())
+            || (method.getAnnotation(Predicate.class) != null));
   }
 }

@@ -20,8 +20,7 @@ import java.io.Serial;
 /** Thrown when an annotation is required but not found. */
 public class MissingAnnotation extends Exception {
 
-  @Serial
-  private static final long serialVersionUID = -5874216486380814195L;
+  @Serial private static final long serialVersionUID = -5874216486380814195L;
 
   public MissingAnnotation(final String message) {
     super(message);

@@ -41,13 +41,12 @@ public class EffectivePredicate {
   boolean impl = false;
   List<Method> postExec = null;
 
-  /**
-   * Private constructor for static use
-   */
+  /** Private constructor for static use */
   private EffectivePredicate() {}
 
   /**
    * Creates a copy of the effective predicate with instance specific values set to null.
+   *
    * @param ep the EffectivePredicate to copy.
    * @return a new EffectivePredicate with instance specific values set to null.
    */
@@ -57,6 +56,7 @@ public class EffectivePredicate {
 
   /**
    * Creates an EffectivePredicate from a predicate.
+   *
    * @param predicate the predicate to make a copy of.
    * @return an EffectivePredicate derived from the Predicate.
    */
@@ -66,13 +66,16 @@ public class EffectivePredicate {
 
   /**
    * Create an EffectivePredicate from a Method definition.
+   *
    * @param method the method definition.
    */
   public EffectivePredicate(final Method method) {
     if (method != null) {
       if (method.getParameterTypes().length > 0) {
-        Arrays.stream(method.getParameterAnnotations()[0]).filter(a -> a instanceof URI)
-                .findAny().ifPresent( x -> this.type = URI.class);
+        Arrays.stream(method.getParameterAnnotations()[0])
+            .filter(a -> a instanceof URI)
+            .findAny()
+            .ifPresent(x -> this.type = URI.class);
       }
 
       final Subject s = method.getDeclaringClass().getAnnotation(Subject.class);
@@ -89,16 +92,17 @@ public class EffectivePredicate {
             Method peMethod;
             Class<?> argType;
             final ActionType actionType = ActionType.parse(method.getName());
-              argType = switch (actionType) {
+            argType =
+                switch (actionType) {
                   case GETTER -> method.getReturnType();
                   case SETTER, EXISTENTIAL, REMOVER -> {
-                      if (method.getParameterTypes().length != 1) {
-                          throw new RuntimeException(
-                                  String.format("%s does not have a single parameter", method));
-                      }
-                      yield method.getParameterTypes()[0];
+                    if (method.getParameterTypes().length != 1) {
+                      throw new RuntimeException(
+                          String.format("%s does not have a single parameter", method));
+                    }
+                    yield method.getParameterTypes()[0];
                   }
-              };
+                };
             peMethod = method.getDeclaringClass().getMethod(mName, argType);
             if (argType.equals(peMethod.getReturnType())) {
               addPostExec(peMethod);
@@ -126,6 +130,7 @@ public class EffectivePredicate {
 
   /**
    * Add a collection of postExec method.
+   *
    * @param peMethods the methods to add.
    */
   public void addPostExec(Collection<Method> peMethods) {
@@ -134,6 +139,7 @@ public class EffectivePredicate {
 
   /**
    * Add a postExec method
+   *
    * @param peMethod the post exec method.
    */
   public synchronized void addPostExec(Method peMethod) {
@@ -165,9 +171,14 @@ public class EffectivePredicate {
     if (effectivePredicate != null) {
       upcase = effectivePredicate.upcase();
       setName(StringUtils.isBlank(effectivePredicate.name()) ? name : effectivePredicate.name());
-      namespace = StringUtils.isBlank(effectivePredicate.namespace()) ? namespace : effectivePredicate.namespace();
+      namespace =
+          StringUtils.isBlank(effectivePredicate.namespace())
+              ? namespace
+              : effectivePredicate.namespace();
       literalType =
-          StringUtils.isBlank(effectivePredicate.literalType()) ? literalType : effectivePredicate.literalType();
+          StringUtils.isBlank(effectivePredicate.literalType())
+              ? literalType
+              : effectivePredicate.literalType();
       type = RDFNode.class.equals(effectivePredicate.type()) ? type : effectivePredicate.type();
       impl |= effectivePredicate.impl();
       if (effectivePredicate.postExec != null) {

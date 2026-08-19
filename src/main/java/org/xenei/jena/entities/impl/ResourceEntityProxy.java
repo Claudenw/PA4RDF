@@ -168,8 +168,8 @@ public class ResourceEntityProxy implements InvocationHandler {
       return false;
     }
 
-    return m.getAnnotation(Predicate.class) != null ?
-      interceptAnnotatedNonAbstract(obj, m, args)
-            : m.invoke(obj, args);
+    return m.getAnnotation(Predicate.class) != null
+        ? interceptAnnotatedNonAbstract(obj, m, args)
+        : m.invoke(obj, args);
   }
 }

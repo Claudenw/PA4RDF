@@ -31,12 +31,13 @@ public enum ActionType {
 
   public static boolean isMultiple(final Method m) {
     final ActionType at = ActionType.parse(m.getName());
-      return switch (at) {
-          case GETTER -> Iterator.class.isAssignableFrom(m.getReturnType())
-                  || Collection.class.isAssignableFrom(m.getReturnType());
-          case SETTER -> m.getName().startsWith("set");
-          case EXISTENTIAL, REMOVER -> m.getParameterTypes().length > 0;
-      };
+    return switch (at) {
+      case GETTER ->
+          Iterator.class.isAssignableFrom(m.getReturnType())
+              || Collection.class.isAssignableFrom(m.getReturnType());
+      case SETTER -> m.getName().startsWith("set");
+      case EXISTENTIAL, REMOVER -> m.getParameterTypes().length > 0;
+    };
   }
 
   /**
@@ -98,11 +99,11 @@ public enum ActionType {
    * @throws IllegalArgumentException fur unrecognized ActionType instances.
    */
   public String extractName(final String name) {
-      return switch (this) {
-          case GETTER -> name.startsWith("get") ? name.substring(3) : name.substring(2);
-          case SETTER, EXISTENTIAL -> name.substring(3);
-          case REMOVER -> name.substring(6);
-      };
+    return switch (this) {
+      case GETTER -> name.startsWith("get") ? name.substring(3) : name.substring(2);
+      case SETTER, EXISTENTIAL -> name.substring(3);
+      case REMOVER -> name.substring(6);
+    };
   }
 
   /**
@@ -115,11 +116,11 @@ public enum ActionType {
     if (functionName == null) {
       return false;
     }
-      return switch (this) {
-          case EXISTENTIAL -> functionName.startsWith("has");
-          case GETTER -> functionName.startsWith("get") || functionName.startsWith("is");
-          case REMOVER -> functionName.startsWith("remove");
-          case SETTER -> functionName.startsWith("set") || functionName.startsWith("add");
-      };
+    return switch (this) {
+      case EXISTENTIAL -> functionName.startsWith("has");
+      case GETTER -> functionName.startsWith("get") || functionName.startsWith("is");
+      case REMOVER -> functionName.startsWith("remove");
+      case SETTER -> functionName.startsWith("set") || functionName.startsWith("add");
+    };
   }
 }

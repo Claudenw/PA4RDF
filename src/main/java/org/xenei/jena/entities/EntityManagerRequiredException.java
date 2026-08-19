@@ -8,8 +8,7 @@ import java.io.Serial;
  */
 public class EntityManagerRequiredException extends RuntimeException {
 
-  @Serial
-  private static final long serialVersionUID = -554457322254364401L;
+  @Serial private static final long serialVersionUID = -554457322254364401L;
 
   public EntityManagerRequiredException() {}
 

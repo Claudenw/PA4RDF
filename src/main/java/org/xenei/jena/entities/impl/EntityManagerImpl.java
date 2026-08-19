@@ -103,38 +103,38 @@ public class EntityManagerImpl implements EntityManager {
   public EntityManagerImpl() {
     listeners = Collections.synchronizedList(new ArrayList<>());
     classInfo =
-            new HashMap<>() {
-                private static final long serialVersionUID = 8181650326448307726L;
+        new HashMap<>() {
+          private static final long serialVersionUID = 8181650326448307726L;
 
-                private void notifyListeners(SubjectInfo value) {
-                    synchronized (listeners) {
-                        Iterator<WeakReference<Listener>> iter = listeners.iterator();
-                        while (iter.hasNext()) {
-                            WeakReference<Listener> listener = iter.next();
-                            Listener l = listener.get();
-                            if (l == null) {
-                                iter.remove();
-                            } else {
-                                l.onParseClass(value);
-                            }
-                        }
-                    }
+          private void notifyListeners(SubjectInfo value) {
+            synchronized (listeners) {
+              Iterator<WeakReference<Listener>> iter = listeners.iterator();
+              while (iter.hasNext()) {
+                WeakReference<Listener> listener = iter.next();
+                Listener l = listener.get();
+                if (l == null) {
+                  iter.remove();
+                } else {
+                  l.onParseClass(value);
                 }
+              }
+            }
+          }
 
-                @Override
-                public SubjectInfo put(Class<?> key, SubjectInfo value) {
-                    notifyListeners(value);
-                    return super.put(key, value);
-                }
+          @Override
+          public SubjectInfo put(Class<?> key, SubjectInfo value) {
+            notifyListeners(value);
+            return super.put(key, value);
+          }
 
-                @Override
-                public void putAll(Map<? extends Class<?>, ? extends SubjectInfo> m) {
-                    for (SubjectInfo si : m.values()) {
-                        notifyListeners(si);
-                    }
-                    super.putAll(m);
-                }
-            };
+          @Override
+          public void putAll(Map<? extends Class<?>, ? extends SubjectInfo> m) {
+            for (SubjectInfo si : m.values()) {
+              notifyListeners(si);
+            }
+            super.putAll(m);
+          }
+        };
     try {
       parse(ResourceWrapper.class);
     } catch (final MissingAnnotation e) {
@@ -174,13 +174,13 @@ public class EntityManagerImpl implements EntityManager {
       throw new MissingAnnotation("No Subject annotationin " + clazz.getCanonicalName());
     }
     final Model model = r.getModel(); // may be null;
-      for (final String type : e.types()) {
-        final Resource object =
-                (model != null) ? model.createResource(type) : ResourceFactory.createResource(type);
-        if (!r.hasProperty(RDF.type, object)) {
-          r.addProperty(RDF.type, object);
-        }
+    for (final String type : e.types()) {
+      final Resource object =
+          (model != null) ? model.createResource(type) : ResourceFactory.createResource(type);
+      if (!r.hasProperty(RDF.type, object)) {
+        r.addProperty(RDF.type, object);
       }
+    }
     return source;
   }
 
@@ -221,12 +221,16 @@ public class EntityManagerImpl implements EntityManager {
         while ((entry = zip.getNextEntry()) != null) {
           if (entry.getName().endsWith(".class")) {
             final String className =
-                    entry.getName().replaceAll("[$].*", "").replaceAll("[.]class", "").replace('/', '.');
+                entry
+                    .getName()
+                    .replaceAll("[$].*", "")
+                    .replaceAll("[.]class", "")
+                    .replace('/', '.');
             classes.add(className);
           }
         }
       } catch (URISyntaxException e) {
-          throw new IOException(e);
+        throw new IOException(e);
       }
     }
     final File dir = new File(directory);
@@ -509,17 +513,19 @@ public class EntityManagerImpl implements EntityManager {
                     ResourceEntityProxy.TO_STRING))
             .or(ElementMatchers.isAnnotatedWith(Predicate.class));
 
-
-
-    try (DynamicType.Unloaded<T> unloaded = new ByteBuddy()
+    try (DynamicType.Unloaded<T> unloaded =
+        new ByteBuddy()
             .subclass(primaryClass)
             .implement(classes)
             .method(elementMatcher)
             .intercept(InvocationHandlerAdapter.of(invocationHandler))
-            .make()){
+            .make()) {
 
-            return unloaded.load(getClass().getClassLoader())
-              .getLoaded().getDeclaredConstructor().newInstance();
+      return unloaded
+          .load(getClass().getClassLoader())
+          .getLoaded()
+          .getDeclaredConstructor()
+          .newInstance();
     } catch (InvocationTargetException
         | NoSuchMethodException
         | InstantiationException
@@ -563,7 +569,9 @@ public class EntityManagerImpl implements EntityManager {
                 }
               }
             }
-          } catch (final IllegalArgumentException | IllegalAccessException | InvocationTargetException e) {
+          } catch (final IllegalArgumentException
+              | IllegalAccessException
+              | InvocationTargetException e) {
             throw new RuntimeException(e);
           }
         }
