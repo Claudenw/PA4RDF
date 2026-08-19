@@ -3,9 +3,9 @@
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
- * 
+ *
  * http://www.apache.org/licenses/LICENSE-2.0
- * 
+ *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -14,96 +14,78 @@
  */
 package org.xenei.jena.entities.impl.handlers;
 
+import org.apache.commons.lang3.StringUtils;
 import org.apache.jena.datatypes.DatatypeFormatException;
 import org.apache.jena.datatypes.RDFDatatype;
 import org.apache.jena.rdf.model.Literal;
 import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.ResourceFactory;
-
-import org.apache.commons.lang3.StringUtils;
 import org.xenei.jena.entities.impl.ObjectHandler;
 
-/**
- * An ObjectHandler that encodes objects as Literals and visa versa.
- * 
- */
-public class LiteralHandler implements ObjectHandler
-{
-	private final RDFDatatype literalDatatype;
+/** An ObjectHandler that encodes objects as Literals and vice versa. */
+public class LiteralHandler implements ObjectHandler {
+  private final RDFDatatype literalDatatype;
 
-	/**
-	 * Create a LiteralHandler that converts literalDatatype objects.
-	 * 
-	 * @param literalDatatype
-	 *            The RDFDatatype that will be converted to/from.
-	 */
-	public LiteralHandler( final RDFDatatype literalDatatype )
-	{
-		this.literalDatatype = literalDatatype;
-	}
+  /**
+   * Create a LiteralHandler that converts literalDatatype objects.
+   *
+   * @param literalDatatype The RDFDatatype that will be converted to/from.
+   */
+  public LiteralHandler(final RDFDatatype literalDatatype) {
+    this.literalDatatype = literalDatatype;
+  }
 
-	/**
-	 * Convert the object to a Literal using the literalDatatype.
-	 * 
-	 * @param obj
-	 *            the Object to convert.
-	 * @return The literal representation of the object.
-	 */
-	@Override
-	public Literal createRDFNode( final Object obj )
-	{
-		final String lexicalForm = literalDatatype.unparse(obj);
-		return ResourceFactory.createTypedLiteral(lexicalForm, literalDatatype);
-	}
+  /**
+   * Convert the object to a Literal using the literalDatatype.
+   *
+   * @param obj the Object to convert.
+   * @return The literal representation of the object.
+   */
+  @Override
+  public Literal createRDFNode(final Object obj) {
+    final String lexicalForm = literalDatatype.unparse(obj);
+    return ResourceFactory.createTypedLiteral(lexicalForm, literalDatatype);
+  }
 
-	@Override
-	public boolean equals( final Object o )
-	{
-		if (o instanceof LiteralHandler)
-		{
-			return literalDatatype.equals(((LiteralHandler) o).literalDatatype);
-		}
-		return false;
-	}
+  @Override
+  public boolean equals(final Object o) {
+    if (o instanceof LiteralHandler) {
+      return literalDatatype.equals(((LiteralHandler) o).literalDatatype);
+    }
+    return false;
+  }
 
-	@Override
-	public int hashCode()
-	{
-		return toString().hashCode();
-	}
+  @Override
+  public int hashCode() {
+    return toString().hashCode();
+  }
 
-	@Override
-	public boolean isEmpty( final Object obj )
-	{
-		if (obj != null)
-		{
-			return StringUtils.isBlank(createRDFNode(obj).getLexicalForm());
-		}
-		return true;
-	}
+  @Override
+  public boolean isEmpty(final Object obj) {
+    if (obj != null) {
+      return StringUtils.isBlank(createRDFNode(obj).getLexicalForm());
+    }
+    return true;
+  }
 
-	/**
-	 * Convert a Literal to an object using the Literaldata type to parse it.
-	 * 
-	 * @param node
-	 *            The literal node.
-	 * @return The parsed object
-	 * @throws DatatypeFormatException if node is not a Liter that can be parsed by
-	 *             literalDatatype.
-	 */
-	@Override
-	public Object parseObject( final RDFNode node ) throws DatatypeFormatException
-	{
-		Object result = literalDatatype.parse(node.asLiteral().getLexicalForm());
-		if (result instanceof Integer && literalDatatype.getJavaClass().equals(Long.class)) {
-			return Long.valueOf(((Integer) result).longValue());
-		}
-		return result;
-	}
+  /**
+   * Convert a Literal to an object using the Literal data type to parse it.
+   *
+   * @param node The literal node.
+   * @return The parsed object
+   * @throws DatatypeFormatException if node is not a Liter that can be parsed by literalDatatype.
+   */
+  @Override
+  public Object parseObject(final RDFNode node) throws DatatypeFormatException {
+    Object result = literalDatatype.parse(node.asLiteral().getLexicalForm());
+    if (result instanceof Integer && literalDatatype.getJavaClass().equals(Long.class)) {
+      return ((Integer) result).longValue();
+    }
+    return result;
+  }
 
-	@Override
-	public String toString()
-	{
-		return "LiteralHandler{" + literalDatatype + "}";
-	}
+  @Override
+  public String toString() {
+    return "LiteralHandler{" + literalDatatype + "}";
+  }
 }

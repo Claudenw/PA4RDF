@@ -3,9 +3,9 @@
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
- * 
+ *
  * http://www.apache.org/licenses/LICENSE-2.0
- * 
+ *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -13,18 +13,6 @@
  * limitations under the License.
  */
 package org.xenei.jena.entities.impl;
-
-import org.apache.jena.datatypes.RDFDatatype;
-import org.apache.jena.datatypes.TypeMapper;
-import org.apache.jena.rdf.model.NodeIterator;
-import org.apache.jena.rdf.model.Property;
-import org.apache.jena.rdf.model.RDFNode;
-import org.apache.jena.rdf.model.Resource;
-import org.apache.jena.rdf.model.ResourceFactory;
-import org.apache.jena.rdf.model.Statement;
-import org.apache.jena.rdf.model.StmtIterator;
-import org.apache.jena.shared.Lock;
-import org.apache.jena.util.iterator.ExtendedIterator;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -35,9 +23,17 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
 import java.util.Set;
-import java.util.function.Function;
-
 import org.apache.commons.lang3.StringUtils;
+import org.apache.jena.datatypes.RDFDatatype;
+import org.apache.jena.datatypes.TypeMapper;
+import org.apache.jena.rdf.model.NodeIterator;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.rdf.model.Statement;
+import org.apache.jena.shared.Lock;
+import org.apache.jena.util.iterator.ExtendedIterator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xenei.jena.entities.EntityManager;
@@ -52,537 +48,389 @@ import org.xenei.jena.entities.impl.handlers.VoidHandler;
 
 /**
  * The parsed information about a predicate method.
- * 
- * Use of this class registers three (3) new RDFDatatypes:
- * CharacterDatatype that parses Character objects
- * CharDatatype that parses char.class objects
- * LongDatatype that parses Longs and always returns a long.
+ *
+ * <p>Use of this class registers three (3) new RDFDatatypes: CharacterDatatype that parses
+ * Character objects CharDatatype that parses char.class objects LongDatatype that parses Longs and
+ * always returns a long.
  */
-public class PredicateInfoImpl implements PredicateInfo
-{
-	private final ObjectHandler objectHandler;
-	private Class<?> concreteType;
-	private final Class<?> valueClass;
-	private final String methodName;
-	private Property property;
-	private final ActionType actionType;
-	private final EffectivePredicate predicate;
+public class PredicateInfoImpl implements PredicateInfo {
+  private final ObjectHandler objectHandler;
+  private Class<?> concreteType;
+  private final Class<?> valueClass;
+  private final String methodName;
+  private Property property;
+  private final ActionType actionType;
+  private final EffectivePredicate predicate;
 
-	/**
-	 * Create a sorted list of registered data types.
-	 * 
-	 * The format is a String.format format string for two (2) string inputs.
-	 * The first one is the URI of the data type, the second the class name or a
-	 * blank.
-	 * To reverse the display use "%2$s | %1$s"
-	 * 
-	 * If the nullCLassString is null registered data types without classes will
-	 * not be included.
-	 * 
-	 * @param format
-	 *            The output format or "%s | %s" if not specified.
-	 * @param nullClassString
-	 *            the string to print for null java class.
-	 * @return A sorted list of registeded data types.
-	 */
-	public static List<String> dataTypeDump( final String format,
-			final String nullClassString )
-	{
-		final List<String> retval = new ArrayList<String>();
-		final String fmt = StringUtils.defaultIfEmpty(format, "%s | %s");
+  /**
+   * Create a sorted list of registered data types.
+   *
+   * <p>The format is a String.format format string for two (2) string inputs. The first one is the
+   * URI of the data type, the second the class name or a blank. To reverse the display use "%2$s |
+   * %1$s"
+   *
+   * <p>If the nullCLassString is null registered data types without classes will not be included.
+   *
+   * @param format The output format or "%s | %s" if not specified.
+   * @param nullClassString the string to print for null java class.
+   * @return A sorted list of registeded data types.
+   */
+  public static List<String> dataTypeDump(final String format, final String nullClassString) {
+    final List<String> retval = new ArrayList<>();
+    final String fmt = StringUtils.defaultIfEmpty(format, "%s | %s");
 
-		final TypeMapper mapper = TypeMapper.getInstance();
+    final TypeMapper mapper = TypeMapper.getInstance();
 
-		for (final Iterator<RDFDatatype> iter = mapper.listTypes(); iter
-				.hasNext();)
-		{
-			final RDFDatatype dt = iter.next();
-			if ((dt.getJavaClass() != null) || (nullClassString != null))
-			{
-				retval.add(String.format(
-						fmt,
-						dt.getURI(),
-						PredicateInfoImpl.dataTypeDump_ClassType(
-								dt.getJavaClass(), nullClassString)));
-			}
-		}
-		Collections.sort(retval);
-		return retval;
-	}
+    for (final Iterator<RDFDatatype> iter = mapper.listTypes(); iter.hasNext(); ) {
+      final RDFDatatype dt = iter.next();
+      if ((dt.getJavaClass() != null) || (nullClassString != null)) {
+        retval.add(
+            String.format(
+                fmt,
+                dt.getURI(),
+                PredicateInfoImpl.dataTypeDump_ClassType(dt.getJavaClass(), nullClassString)));
+      }
+    }
+    Collections.sort(retval);
+    return retval;
+  }
 
-	// helper function for dataTypeDump to format java class
-	private static String dataTypeDump_ClassType( final Class<?> clazz,
-			final String nullClassString )
-	{
-		if (clazz == null)
-		{
-			return nullClassString;
-		}
-		if (clazz.isArray())
-		{
-			return PredicateInfoImpl.dataTypeDump_ClassType(
-					clazz.getComponentType(), nullClassString)
-					+ "[]";
-		}
-		return clazz.getName();
-	}
+  // helper function for dataTypeDump to format java class
+  private static String dataTypeDump_ClassType(final Class<?> clazz, final String nullClassString) {
+    if (clazz == null) {
+      return nullClassString;
+    }
+    if (clazz.isArray()) {
+      return PredicateInfoImpl.dataTypeDump_ClassType(clazz.getComponentType(), nullClassString)
+          + "[]";
+    }
+    return clazz.getName();
+  }
 
-	/**
-	 * Get the ObjectHandler for a predicate.
-	 * 
-	 * @param entityManager
-	 *            The entity manager this to use.
-	 * @param returnType
-	 *            The ObjectHandler of the proper type
-	 * @param pred
-	 *            The EffectivePredicate definition.
-	 * @return The object handler.
-	 */
-	public static ObjectHandler getHandler( final EntityManager entityManager,
-			final Class<?> returnType, final EffectivePredicate pred )
-	{
-		final TypeMapper typeMapper = TypeMapper.getInstance();
-		RDFDatatype dt = null;
-		if ((pred != null) && !pred.literalType().equals(""))
-		{
-			dt = typeMapper.getSafeTypeByName(pred.literalType());
-		}
-		else
-		{
-			dt = typeMapper.getTypeByClass(returnType);
-		}
-		if (dt != null)
-		{
-			return new LiteralHandler(dt);
-		}
-		if (returnType != null)
-		{
-			if (returnType.getAnnotation(Subject.class) != null)
-			{
-				return new EntityHandler(entityManager, returnType);
-			}
-			if (RDFNode.class.isAssignableFrom(returnType))
-			{
-				return new ResourceHandler();
-			}
-			if (returnType.equals(URI.class))
-			{
-				return new UriHandler();
-			}
-		}
-		return new VoidHandler();
-	}
+  /**
+   * Get the ObjectHandler for a predicate.
+   *
+   * @param entityManager The entity manager this to use.
+   * @param returnType The ObjectHandler of the proper type
+   * @param pred The EffectivePredicate definition.
+   * @return The object handler.
+   */
+  public static ObjectHandler getHandler(
+      final EntityManager entityManager, final Class<?> returnType, final EffectivePredicate pred) {
+    final TypeMapper typeMapper = TypeMapper.getInstance();
+    RDFDatatype dt = (pred != null) && !pred.literalType().isEmpty() ?
+      typeMapper.getSafeTypeByName(pred.literalType())
+              : typeMapper.getTypeByClass(returnType);
+    if (dt != null) {
+      return new LiteralHandler(dt);
+    }
+    if (returnType != null) {
+      if (returnType.getAnnotation(Subject.class) != null) {
+        return new EntityHandler(entityManager, returnType);
+      }
+      if (RDFNode.class.isAssignableFrom(returnType)) {
+        return new ResourceHandler();
+      }
+      if (returnType.equals(URI.class)) {
+        return new UriHandler();
+      }
+    }
+    return new VoidHandler();
+  }
 
-	/**
-	 * Constructor.
-	 * 
-	 * @param entityManager
-	 *            The EntityManager that this predicate is assocatied with.
-	 * @param predicate
-	 *            The EffectivePredicate instance that describes the predicate.
-	 * @param methodName
-	 *            The name of the method that this predicate calls.
-	 * @param valueClass
-	 *            The class type for the return (getter) or parameter (setter)
-	 */
-	public PredicateInfoImpl( final EntityManager entityManager,
-			final EffectivePredicate predicate, final String methodName,
-			final Class<?> valueClass )
-	{
-		this.methodName = methodName;
-		this.actionType = ActionType.parse(methodName);
-		this.valueClass = valueClass;
-		if (predicate == null)
-		{
-			throw new IllegalArgumentException("Predicate may not be null");
-		}
-		this.predicate = predicate;
-		if (URI.class.equals(predicate.type()))
-		{
-			concreteType = URI.class;
-		}
-		else
-		{
-			if ((valueClass != null)
-					&& (Iterator.class.isAssignableFrom(valueClass) || Collection.class
-							.isAssignableFrom(valueClass)))
-			{
-				concreteType = predicate.type();
-			}
-			else
-			{
-				concreteType = valueClass;
-			}
-		}
+  /**
+   * Constructor.
+   *
+   * @param entityManager The EntityManager that this predicate is assocatied with.
+   * @param predicate The EffectivePredicate instance that describes the predicate.
+   * @param methodName The name of the method that this predicate calls.
+   * @param valueClass The class type for the return (getter) or parameter (setter)
+   */
+  public PredicateInfoImpl(
+      final EntityManager entityManager,
+      final EffectivePredicate predicate,
+      final String methodName,
+      final Class<?> valueClass) {
+    this.methodName = methodName;
+    this.actionType = ActionType.parse(methodName);
+    this.valueClass = valueClass;
+    if (predicate == null) {
+      throw new IllegalArgumentException("Predicate may not be null");
+    }
+    this.predicate = predicate;
+    if (URI.class.equals(predicate.type())) {
+      concreteType = URI.class;
+    } else {
+      if ((valueClass != null)
+          && (Iterator.class.isAssignableFrom(valueClass)
+              || Collection.class.isAssignableFrom(valueClass))) {
+        concreteType = predicate.type();
+      } else {
+        concreteType = valueClass;
+      }
+    }
 
-		if ((concreteType != null) && (valueClass != null))
-		{
-			if (concreteType.isPrimitive() && !valueClass.isPrimitive())
-			{
-				// This allows us to have setters that take primitives but
-				// getters
-				// that return objects.
-				concreteType = valueClass;
-			}
-			else if (!concreteType.isPrimitive() && valueClass.isPrimitive())
-			{
-				concreteType = valueClass;
-			}
-		}
-		objectHandler = PredicateInfoImpl.getHandler(entityManager,
-				concreteType, predicate);
-	}
-	
-	public PredicateInfoImpl( PredicateInfoImpl pi )
-	{
-		this.actionType = pi.actionType;
-		this.concreteType = pi.concreteType;
-		this.methodName = pi.methodName;
-		this.objectHandler = pi.objectHandler;
-		this.predicate = new EffectivePredicate( pi.predicate );
-		this.property = pi.property;
-		this.valueClass = pi.valueClass;
-	}
+    if ((concreteType != null) && (valueClass != null)) {
+      if (concreteType.isPrimitive() && !valueClass.isPrimitive()) {
+        // This allows us to have setters that take primitives but
+        // getters
+        // that return objects.
+        concreteType = valueClass;
+      } else if (!concreteType.isPrimitive() && valueClass.isPrimitive()) {
+        concreteType = valueClass;
+      }
+    }
+    objectHandler = PredicateInfoImpl.getHandler(entityManager, concreteType, predicate);
+  }
 
-	private Property createResourceProperty( final Resource resource )
-	{
-		return (resource.getModel() == null) ? ResourceFactory
-				.createProperty(getUriString()) : resource.getModel()
-				.createProperty(getUriString());
-	}
+  public PredicateInfoImpl(PredicateInfoImpl pi) {
+    this.actionType = pi.actionType;
+    this.concreteType = pi.concreteType;
+    this.methodName = pi.methodName;
+    this.objectHandler = pi.objectHandler;
+    this.predicate = EffectivePredicate.from(pi.predicate);
+    this.property = pi.property;
+    this.valueClass = pi.valueClass;
+  }
 
-	/**
-	 * Execute the method against the resource with the arguments.
-	 * 
-	 * @param method
-	 *            The method to execute
-	 * @param resource
-	 *            The resource to execute it against
-	 * @param args
-	 *            The arguments to the method.
-	 * @return The result of the execution
-	 * @throws NullPointerException
-	 *             if the return type of the method is a primitive and the
-	 *             predicate does not exist on the resource.
-	 */
-	public Object exec( final Method method, final Resource resource,
-			final Object[] args )
-	{
-		final Property p = createResourceProperty(resource);
-		Object retval = null;
-		switch (actionType)
-		{
-			case GETTER:
-				retval = execRead(resource, p);
-				break;
-			case SETTER:
-				if (method.getName().startsWith("set"))
-				{
-					retval = execSet(resource, p, args);
-				}
-				else
-				{
-					retval = execAdd(resource, p, args);
-				}
-				break;
-			case REMOVER:
-				retval = execRemove(resource, p, args);
-				break;
-			case EXISTENTIAL:
-				retval = execHas(resource, p, args);
-				break;
-		}
-		return retval;
-	}
+  private Property createResourceProperty(final Resource resource) {
+    return (resource.getModel() == null)
+        ? ResourceFactory.createProperty(getUriString())
+        : resource.getModel().createProperty(getUriString());
+  }
 
-	private Object execAdd( final Resource resource, final Property p,
-			final Object[] args )
-	{
-		final boolean empty = objectHandler.isEmpty(args[0]);
-		if (!empty || !predicate.emptyIsNull())
-		{
-			final RDFNode o = objectHandler.createRDFNode(args[0]);
-			if (o != null)
-			{
-				resource.addProperty(p, o);
-			}
-		}
-		return null;
-	}
+  /**
+   * Execute the method against the resource with the arguments.
+   *
+   * @param method The method to execute
+   * @param resource The resource to execute it against
+   * @param args The arguments to the method.
+   * @return The result of the execution
+   * @throws NullPointerException if the return type of the method is a primitive and the predicate
+   *     does not exist on the resource.
+   */
+  public Object exec(final Method method, final Resource resource, final Object[] args) {
+    final Property p = createResourceProperty(resource);
+    Object retval = null;
+    switch (actionType) {
+      case GETTER:
+        retval = execRead(resource, p);
+        break;
+      case SETTER:
+        if (method.getName().startsWith("set")) {
+          retval = execSet(resource, p, args);
+        } else {
+          retval = execAdd(resource, p, args);
+        }
+        break;
+      case REMOVER:
+        retval = execRemove(resource, p, args);
+        break;
+      case EXISTENTIAL:
+        retval = execHas(resource, p, args);
+        break;
+    }
+    return retval;
+  }
 
-	private Object execHas( final Resource resource, final Property p,
-			final Object[] args )
-	{
-		try
-		{
-			resource.getModel().enterCriticalSection(Lock.READ);
+  private Object execAdd(final Resource resource, final Property p, final Object[] args) {
+    final boolean empty = objectHandler.isEmpty(args[0]);
+    if (!empty || !predicate.emptyIsNull()) {
+      final RDFNode o = objectHandler.createRDFNode(args[0]);
+      if (o != null) {
+        resource.addProperty(p, o);
+      }
+    }
+    return null;
+  }
 
-			return resource
-					.hasProperty(p, objectHandler.createRDFNode(args[0]));
-		}
-		finally
-		{
-			resource.getModel().leaveCriticalSection();
-		}
-	}
+  private Object execHas(final Resource resource, final Property p, final Object[] args) {
+    try {
+      resource.getModel().enterCriticalSection(Lock.READ);
 
-	private Object execRead( final Resource resource, final Property p )
-	{
-		if (Iterator.class.isAssignableFrom(valueClass))
-		{
-			return execReadMultiple(resource, p);
-		}
-		else if (Collection.class.isAssignableFrom(valueClass))
-		{
-			return execReadCollection(resource, p);
-		}
-		else
-		{
-			return execReadSingle(resource, p);
-		}
-	}
+      return resource.hasProperty(p, objectHandler.createRDFNode(args[0]));
+    } finally {
+      resource.getModel().leaveCriticalSection();
+    }
+  }
 
-	private Object execReadCollection( final Resource resource, final Property p )
-	{
-		resource.getModel().enterCriticalSection(Lock.READ);
-		try
-		{
-			final NodeIterator iter = resource.getModel()
-					.listObjectsOfProperty(resource, p);
+  private Object execRead(final Resource resource, final Property p) {
+    if (Iterator.class.isAssignableFrom(valueClass)) {
+      return execReadMultiple(resource, p);
+    } else if (Collection.class.isAssignableFrom(valueClass)) {
+      return execReadCollection(resource, p);
+    } else {
+      return execReadSingle(resource, p);
+    }
+  }
 
-			final ExtendedIterator<Object> oIter = iter
-					.mapWith(new Function<RDFNode, Object>() {
+  private Object execReadCollection(final Resource resource, final Property p) {
+    resource.getModel().enterCriticalSection(Lock.READ);
+    try {
+      final NodeIterator iter = resource.getModel().listObjectsOfProperty(resource, p);
 
-						@Override
-						public Object apply( final RDFNode rdfNode )
-						{
-							return objectHandler.parseObject(rdfNode);
-						}
-					});
-			if (List.class.isAssignableFrom(valueClass))
-			{
-				return oIter.toList();
-			}
-			else if (Set.class.isAssignableFrom(valueClass))
-			{
-				return oIter.toSet();
-			}
-			else if (Queue.class.isAssignableFrom(valueClass))
-			{
-				return new LinkedList<Object>(oIter.toList());
-			}
-			else
-			{
-				return oIter.toList();
-			}
+      final ExtendedIterator<Object> oIter =
+          iter.mapWith(objectHandler::parseObject);
+      if (List.class.isAssignableFrom(valueClass)) {
+        return oIter.toList();
+      } else if (Set.class.isAssignableFrom(valueClass)) {
+        return oIter.toSet();
+      } else if (Queue.class.isAssignableFrom(valueClass)) {
+        return new LinkedList<>(oIter.toList());
+      } else {
+        return oIter.toList();
+      }
 
-		}
-		finally
-		{
-			resource.getModel().leaveCriticalSection();
-		}
-	}
+    } finally {
+      resource.getModel().leaveCriticalSection();
+    }
+  }
 
-	private ExtendedIterator<?> execReadMultiple( final Resource resource,
-			final Property p )
-	{
-		resource.getModel().enterCriticalSection(Lock.READ);
-		try
-		{
-			final NodeIterator iter = resource.getModel()
-					.listObjectsOfProperty(resource, p);
+  private ExtendedIterator<?> execReadMultiple(final Resource resource, final Property p) {
+    resource.getModel().enterCriticalSection(Lock.READ);
+    try {
+      return resource.getModel().listObjectsOfProperty(resource, p).mapWith(objectHandler::parseObject);
+    } finally {
+      resource.getModel().leaveCriticalSection();
+    }
+  }
 
-			return iter.mapWith(new Function<RDFNode, Object>() {
+  private Object execReadSingle(final Resource resource, final Property p) {
+    try {
+      resource.getModel().enterCriticalSection(Lock.READ);
+      final Statement s = resource.getProperty(p);
+      if (s != null) {
+        return objectHandler.parseObject(s.getObject());
+      }
 
-				@Override
-				public Object apply( final RDFNode rdfNode )
-				{
-					return objectHandler.parseObject(rdfNode);
-				}
-			});
-		}
-		finally
-		{
-			resource.getModel().leaveCriticalSection();
-		}
-	}
+      // null value here
+      if (concreteType.isPrimitive()) {
+        throw new NullPointerException(
+            String.format(
+                "Null valueClass (%s) was assigned to a variable of primitive type: %s",
+                this.methodName, concreteType));
+      }
 
-	private Object execReadSingle( final Resource resource, final Property p ) {
-		try {
-			resource.getModel().enterCriticalSection(Lock.READ);
+      return null;
+    } finally {
+      resource.getModel().leaveCriticalSection();
+    }
+  }
 
-			final Object retval = null;
+  private Object execRemove(final Resource resource, final Property p, final Object[] args) {
+    try {
+      resource.getModel().enterCriticalSection(Lock.WRITE);
+      if (valueClass == null) {
+        resource.removeAll(p);
+      } else {
+        resource.getModel().remove(resource, p, objectHandler.createRDFNode(args[0]));
+      }
+      return null;
+    } finally {
+      resource.getModel().leaveCriticalSection();
+    }
+  }
 
-			final Statement s = resource.getProperty(p);
-			if (s != null) {
-				Object o = objectHandler.parseObject(s.getObject());
-				return o;
-			}
+  private Object execSet(final Resource resource, final Property p, final Object[] args) {
+    try {
+      resource.getModel().enterCriticalSection(Lock.WRITE);
+      resource.removeAll(p); // just in case it get set by another thread
+      // first.
+      return execAdd(resource, p, args);
+    } finally {
+      final List<Statement> l = resource.listProperties(p).toList();
+      if (l.size() > 1) {
+        final Logger log = LoggerFactory.getLogger(PredicateInfoImpl.class);
+        try {
+          throw new Exception(String.format("Error processing %s.set%s", resource, p));
+        } catch (final Exception e) {
+          log.error("Error:", e);
+          for (final Statement s : l) {
+            log.error("Statement: {} ", s.asTriple());
+          }
+        }
+      }
+      resource.getModel().leaveCriticalSection();
+    }
+  }
 
-			// null value here
-			if (concreteType.isPrimitive()) {
-				throw new NullPointerException(
-						String.format(
-								"Null valueClass (%s) was assigned to a variable of primitive type: %s",
-								this.methodName, concreteType));
-			}
+  /** Get the action type for the functin. */
+  @Override
+  public ActionType getActionType() {
+    return actionType;
+  }
 
-			return null;
-		} finally {
-			resource.getModel().leaveCriticalSection();
-		}
-	}
+  public EffectivePredicate getEffectivePredicate() {
+    return predicate;
+  }
 
-	private Object execRemove( final Resource resource, final Property p,
-			final Object[] args )
-	{
-		try
-		{
-			resource.getModel().enterCriticalSection(Lock.WRITE);
-			if (valueClass == null)
-			{
-				resource.removeAll(p);
-			}
-			else
-			{
-				resource.getModel().remove(resource, p,
-						objectHandler.createRDFNode(args[0]));
-			}
-			return null;
-		}
-		finally
-		{
-			resource.getModel().leaveCriticalSection();
-		}
-	}
+  /*
+   * (non-Javadoc)
+   *
+   * @see org.xenei.jena.entities.impl.PredicateInfo#getFunction()
+   */
+  @Override
+  public String getMethodName() {
+    return methodName;
+  }
 
-	private Object execSet( final Resource resource, final Property p,
-			final Object[] args )
-	{
-		try
-		{
-			resource.getModel().enterCriticalSection(Lock.WRITE);
-			resource.removeAll(p); // just in case it get set by another thread
-									// first.
-			return execAdd(resource, p, args);
-		}
-		finally
-		{
-			final List<Statement> l = resource.listProperties(p).toList();
-			if (l.size() > 1)
-			{
-				final Logger log = LoggerFactory
-						.getLogger(PredicateInfoImpl.class);
-				try
-				{
-					throw new Exception(String.format(
-							"Error processing %s.set%s", resource, p));
-				}
-				catch (final Exception e)
-				{
-					log.error("Error:", e);
-					for (final Statement s : l)
-					{
-						log.error("Statement: {} ", s.asTriple());
-					}
-				}
+  /*
+   * (non-Javadoc)
+   *
+   * @see org.xenei.jena.entities.impl.PredicateInfo#getNamespace()
+   */
+  @Override
+  public String getNamespace() {
+    return predicate.namespace();
+  }
 
-			}
-			resource.getModel().leaveCriticalSection();
-		}
-	}
+  public ObjectHandler getObjectHandler() {
+    return objectHandler;
+  }
 
-	/**
-	 * Get the action type for the functin.
-	 */
-	@Override
-	public ActionType getActionType()
-	{
-		return actionType;
-	}
+  /*
+   * (non-Javadoc)
+   *
+   * @see org.xenei.jena.entities.impl.PredicateInfo#getProperty()
+   */
+  @Override
+  public Property getProperty() {
+    if (property == null) {
+      property = ResourceFactory.createProperty(getUriString());
+    }
+    return property;
+  }
 
-	public EffectivePredicate getEffectivePredicate()
-	{
-		return predicate;
-	}
+  /*
+   * (non-Javadoc)
+   *
+   * @see org.xenei.jena.entities.impl.PredicateInfo#getUri()
+   */
+  @Override
+  public String getUriString() {
+    return predicate.namespace() + predicate.name();
+  }
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see org.xenei.jena.entities.impl.PredicateInfo#getFunction()
-	 */
-	@Override
-	public String getMethodName()
-	{
-		return methodName;
-	}
+  /*
+   * (non-Javadoc)
+   *
+   * @see org.xenei.jena.entities.impl.PredicateInfo#getValue()
+   */
+  @Override
+  public Class<?> getValueClass() {
+    return valueClass;
+  }
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see org.xenei.jena.entities.impl.PredicateInfo#getNamespace()
-	 */
-	@Override
-	public String getNamespace()
-	{
-		return predicate.namespace();
-	}
+  @Override
+  public String toString() {
+    return String.format("%s(%s)", methodName, valueClass);
+  }
 
-	public ObjectHandler getObjectHandler()
-	{
-		return objectHandler;
-	}
-
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see org.xenei.jena.entities.impl.PredicateInfo#getProperty()
-	 */
-	@Override
-	public Property getProperty()
-	{
-		if (property == null)
-		{
-			property = ResourceFactory.createProperty(getUriString());
-		}
-		return property;
-	}
-
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see org.xenei.jena.entities.impl.PredicateInfo#getUri()
-	 */
-	@Override
-	public String getUriString()
-	{
-		return predicate.namespace() + predicate.name();
-	}
-
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see org.xenei.jena.entities.impl.PredicateInfo#getValue()
-	 */
-	@Override
-	public Class<?> getValueClass()
-	{
-		return valueClass;
-	}
-
-	@Override
-	public String toString()
-	{
-		return String.format("%s(%s)", methodName, valueClass);
-	}
-
-	@Override
-	public List<Method> getPostExec()
-	{
-		if (predicate.postExec == null)
-		{
-			return Collections.emptyList();
-		}
-		return Collections.unmodifiableList( predicate.postExec );
-	}
+  @Override
+  public List<Method> getPostExec() {
+    if (predicate.postExec == null) {
+      return Collections.emptyList();
+    }
+    return Collections.unmodifiableList(predicate.postExec);
+  }
 }

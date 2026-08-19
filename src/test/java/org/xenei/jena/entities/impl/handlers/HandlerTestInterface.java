@@ -1,25 +1,15 @@
 package org.xenei.jena.entities.impl.handlers;
 
-public interface HandlerTestInterface
-{
-	/**
-	 * Create an rdf node with a normal value
-	 */
-	public void testCreateRDFNode();
-	
-	/**
-	 * Create an rdf node with a null argument
-	 */
-	public void testCreateRDFNode_Null();
+public interface HandlerTestInterface {
+  /** Create an rdf node with a normal value */
+  public void testCreateRDFNode();
 
-	/**
-	 * test values are empty
-	 */
-	public void testIsEmpty();
+  /** Create an rdf node with a null argument */
+  public void testCreateRDFNode_Null();
 
-	/**
-	 * Test that parse object works.
-	 */
-	public void testParseObject();
+  /** test values are empty */
+  public void testIsEmpty();
 
+  /** Test that parse object works. */
+  public void testParseObject();
 }
