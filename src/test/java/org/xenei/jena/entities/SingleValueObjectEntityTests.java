@@ -67,7 +67,7 @@ public class SingleValueObjectEntityTests {
   @Test
   public void testChar() {
     final char c = 'a';
-    final Character cc = new Character(c);
+    final Character cc = Character.valueOf(c);
     tc.setChar(c);
     assertEquals(cc, tc.getChar());
     tc.setChar('x');
@@ -81,7 +81,7 @@ public class SingleValueObjectEntityTests {
   @Test
   public void testDbl() {
     final double c = 3.14;
-    final Double cc = new Double(c);
+    final Double cc = Double.valueOf(c);
     tc.setDbl(c);
     assertEquals(cc, tc.getDbl());
     tc.setDbl(0.0);
@@ -109,7 +109,7 @@ public class SingleValueObjectEntityTests {
   @Test
   public void testFlt() {
     final float c = 3.14F;
-    final Float cc = new Float(c);
+    final Float cc = Float.valueOf(c);
     tc.setFlt(c);
     assertEquals(cc, tc.getFlt());
     tc.setFlt(0.0F);
@@ -123,7 +123,7 @@ public class SingleValueObjectEntityTests {
   @Test
   public void testInt() {
     final int c = 3;
-    final Integer cc = new Integer(c);
+    final Integer cc = Integer.valueOf(c);
     tc.setInt(c);
     assertEquals(cc, tc.getInt());
     tc.setInt(0);
@@ -137,7 +137,7 @@ public class SingleValueObjectEntityTests {
   @Test
   public void testLng() {
     final long c = 3;
-    final Long cc = new Long(c);
+    final Long cc = Long.valueOf(c);
     tc.setLng(c);
     assertEquals(cc, tc.getLng());
     tc.setLng(0L);

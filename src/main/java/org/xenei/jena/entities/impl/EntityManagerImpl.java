@@ -330,13 +330,6 @@ public class EntityManagerImpl implements EntityManager {
     return null;
   }
 
-  /*
-   * (non-Javadoc)
-   *
-   * @see
-   * org.xenei.jena.entities.impl.EntityManager#getSubjectInfo(java.lang.Class
-   * )
-   */
   @Override
   public SubjectInfo getSubjectInfo(final Class<?> clazz) {
     try {
@@ -357,13 +350,6 @@ public class EntityManagerImpl implements EntityManager {
     return false;
   }
 
-  /*
-   * (non-Javadoc)
-   *
-   * @see
-   * org.xenei.jena.entities.impl.EntityManager#isInstance(org.apache.jena
-   * .rdf.model.Resource, java.lang.Class)
-   */
   @Override
   public boolean isInstance(final Object target, final Class<?> clazz) {
     final Subject subject = clazz.getAnnotation(Subject.class);
@@ -476,13 +462,6 @@ public class EntityManagerImpl implements EntityManager {
     return read(r, primaryClass, secondaryClasses);
   }
 
-  /*
-   * (non-Javadoc)
-   *
-   * @see
-   * org.xenei.jena.entities.impl.EntityManager#read(org.apache.jena.rdf.model
-   * .Resource, java.lang.Class, java.lang.Class)
-   */
   @Override
   public <T> T read(
       final Object source, final Class<T> primaryClass, final Class<?>... secondaryClasses)

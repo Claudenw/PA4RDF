@@ -23,6 +23,9 @@ import org.apache.jena.datatypes.xsd.impl.XSDBaseStringType;
  */
 public class CharDatatype extends XSDBaseStringType {
 
+  /**
+   * Creates a CharDatatype.
+   */
   public CharDatatype() {
     super("string", null);
     try {
@@ -36,7 +39,7 @@ public class CharDatatype extends XSDBaseStringType {
   }
 
   /**
-   * Parse the single character string into a char.class object.
+   * Parse the single character string into a char instance.
    *
    * @param lexical The single character string
    * @throws DatatypeFormatException if lexical is more than one character
@@ -48,6 +51,6 @@ public class CharDatatype extends XSDBaseStringType {
       throw new DatatypeFormatException(lexical, this, "more than 1 character");
     }
 
-    return new Character(val.charAt(0)).charValue();
+    return val.charAt(0);
   }
 }

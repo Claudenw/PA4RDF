@@ -178,7 +178,15 @@ public interface EntityManager {
    */
   void unregisterListener(Listener listener);
 
+  /**
+   * Identifies a class that is notified when a class is parsed.
+   */
+  @FunctionalInterface
   interface Listener {
+    /**
+     * Method called when a class is parsed.
+     * @param info the SubjectInfo for the newly parsed class.
+     */
     void onParseClass(SubjectInfo info);
   }
 }

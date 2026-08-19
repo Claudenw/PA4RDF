@@ -151,22 +151,43 @@ public class EffectivePredicate {
     }
   }
 
+  /**
+   * Gets the empty is null flag.
+   * @return {@code true} if empty strings should be considered as null values.
+   */
   public boolean emptyIsNull() {
     return emptyIsNull;
   }
 
+  /**
+   * Gets the implemented flag.
+   * @return {@code true} if the method has a concrete implementation that should be overridden.
+   */
   public boolean impl() {
     return impl;
   }
 
+  /**
+   * Determines if the class of the data object is not set.
+   * @return {@code trye} if the class of the data object is not set.
+   */
   public boolean isTypeNotSet() {
     return type == null;
   }
 
+  /**
+   * Gets the literal type if set.
+   * @return the lister type string or an empty string if not set.
+   */
   public String literalType() {
     return literalType;
   }
 
+  /**
+   * Merges another effective predicate into this one.
+   * @param effectivePredicate the effective predicate to merge
+   * @return this EffectivePredicate.
+   */
   public EffectivePredicate merge(final EffectivePredicate effectivePredicate) {
     if (effectivePredicate != null) {
       upcase = effectivePredicate.upcase();
@@ -190,6 +211,11 @@ public class EffectivePredicate {
     return this;
   }
 
+  /**
+   * Merges a Predicate into this effective predicate.
+   * @param predicate the predicae to merge.
+   * @return this EffectivePredicate.
+   */
   public EffectivePredicate merge(final Predicate predicate) {
     if (predicate != null) {
       upcase = predicate.upcase();
@@ -205,14 +231,29 @@ public class EffectivePredicate {
     return this;
   }
 
+  /**
+   * Gets the name for the RDF node.
+   * @return the "local" name for the RDFNode.
+   */
   public String name() {
     return name;
   }
 
+  /**
+   * Gets the namespace for the RDF node.
+   * @return the namesoace for the RDF node.
+   */
   public String namespace() {
     return namespace;
   }
 
+  /**
+   * Sets the local name for the RDFNode.
+   * if the argument is {@code null} or an empty string no change is attepted.
+   * Otherwise, name argument will be upper-cased or lower-cased depending on the state returned by
+   * {@link #upcase}.
+   * @param name the new local name for the predicate.
+   */
   public void setName(final String name) {
     if (StringUtils.isNotBlank(name)) {
       final String s = name.substring(0, 1);
@@ -224,10 +265,19 @@ public class EffectivePredicate {
     }
   }
 
+  /**
+   * Gets the class of the object returned by the predicate.
+   * If the type is not set then the defalut {@link RDFNode}.class is returned.
+   * @return the class of the object returned by the predicate.
+   */
   public Class<?> type() {
     return type == null ? RDFNode.class : type;
   }
 
+  /**
+   * Determines if the name should be upper-cased
+   * @return {@code true} if the name should be uppercased.
+   */
   public boolean upcase() {
     return upcase;
   }

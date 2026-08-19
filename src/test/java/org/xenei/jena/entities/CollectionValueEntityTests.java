@@ -73,9 +73,9 @@ public class CollectionValueEntityTests {
   @Test
   public void testChar() {
     final char c = 'a';
-    final Character cc = new Character(c);
+    final Character cc = Character.valueOf(c);
     final char d = 'b';
-    final Character dd = new Character(d);
+    final Character dd = Character.valueOf(d);
 
     tc.addChar(c);
     assertTrue(tc.hasChar(c));
@@ -109,10 +109,10 @@ public class CollectionValueEntityTests {
   @Test
   public void testDbl() {
     final double c = 3.14;
-    final Double cc = new Double(c);
+    final Double cc = Double.valueOf(c);
 
     final double d = 2.157;
-    final Double dd = new Double(d);
+    final Double dd = Double.valueOf(d);
 
     tc.addDbl(c);
     assertTrue(tc.hasDbl(c));
@@ -174,10 +174,10 @@ public class CollectionValueEntityTests {
   @Test
   public void testFlt() {
     final float c = 3.14F;
-    final Float cc = new Float(c);
+    final Float cc = Float.valueOf(c);
 
     final float d = 2.157F;
-    final Float dd = new Float(d);
+    final Float dd = Float.valueOf(d);
 
     tc.addFlt(c);
     assertTrue(tc.hasFlt(c));
@@ -211,10 +211,10 @@ public class CollectionValueEntityTests {
   @Test
   public void testInt() {
     final int c = 3;
-    final Integer cc = new Integer(c);
+    final Integer cc = Integer.valueOf(c);
 
     final int d = 42;
-    final Integer dd = new Integer(d);
+    final Integer dd = Integer.valueOf(d);
 
     tc.addInt(c);
     assertTrue(tc.hasInt(c));
@@ -248,10 +248,10 @@ public class CollectionValueEntityTests {
   @Test
   public void testLng() {
     final long c = 3;
-    final Long cc = new Long(c);
+    final Long cc = Long.valueOf(c);
 
     final long d = 42;
-    final Long dd = new Long(d);
+    final Long dd = Long.valueOf(d);
 
     tc.addLng(c);
     assertTrue(tc.hasLng(c));

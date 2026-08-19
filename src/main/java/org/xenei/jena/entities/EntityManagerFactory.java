@@ -21,7 +21,12 @@ import org.xenei.jena.entities.impl.EntityManagerImpl;
 public class EntityManagerFactory {
   private static EntityManager manager;
 
+  private EntityManagerFactory() {
+    // do not instantiate
+  }
+
   /**
+   * Get the entity manager instance.
    * @return the entity manager
    */
   public static synchronized EntityManager getEntityManager() {

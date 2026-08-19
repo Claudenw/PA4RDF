@@ -29,14 +29,19 @@ public enum ActionType {
   /** Indicates a method that checks for the existence of a value */
   EXISTENTIAL;
 
-  public static boolean isMultiple(final Method m) {
-    final ActionType at = ActionType.parse(m.getName());
+  /**
+   * Determines if a method accepts/returns multiple arguments.
+   * @param method the method to check.
+   * @return {@code true} if multiple argument are accepted
+   */
+  public static boolean isMultiple(final Method method) {
+    final ActionType at = ActionType.parse(method.getName());
     return switch (at) {
       case GETTER ->
-          Iterator.class.isAssignableFrom(m.getReturnType())
-              || Collection.class.isAssignableFrom(m.getReturnType());
-      case SETTER -> m.getName().startsWith("set");
-      case EXISTENTIAL, REMOVER -> m.getParameterTypes().length > 0;
+          Iterator.class.isAssignableFrom(method.getReturnType())
+              || Collection.class.isAssignableFrom(method.getReturnType());
+      case SETTER -> method.getName().startsWith("set");
+      case EXISTENTIAL, REMOVER -> method.getParameterTypes().length > 0;
     };
   }
 
@@ -68,6 +73,7 @@ public enum ActionType {
    * <td>has</td>
    * <td>EXISTENTIAL</td>
    * </tr>
+   * <caption>action type definitions</caption>
    * </table>
    *
    * @param functionName The name of the function being parsed.

@@ -29,40 +29,41 @@ import org.xenei.jena.entities.impl.ActionType;
 public interface PredicateInfo {
 
   /**
+   * Gets the action type for the predicate.
    * @return the action type for the predicate.
    */
   ActionType getActionType();
 
   /**
-   * Get the method name that this predicate info is describing.
+   * Gets the method name that this predicate info is describing.
    *
    * @return the method name
    */
   String getMethodName();
 
   /**
-   * Get the namespace URI for the predicate.
+   * Gets the namespace URI for the predicate.
    *
    * @return The namespace URI.
    */
   String getNamespace();
 
   /**
-   * Get the predicate as a property.
+   * Gets the predicate as a property.
    *
    * @return The property for the predicate.
    */
   Property getProperty();
 
   /**
-   * Get the predicate URI as a string.
+   * Gets the predicate URI as a string.
    *
    * @return The URI for the predicate.
    */
   String getUriString();
 
   /**
-   * get the value class.
+   * Gets the value class.
    *
    * <p>The value class is the class that is returned (for a getter type method) or the class type
    * of the argument (for a setter type method).
@@ -72,7 +73,7 @@ public interface PredicateInfo {
   Class<?> getValueClass();
 
   /**
-   * List of methods to execute after the exec.
+   * Lists the methods to execute after the exec.
    *
    * @return The list of methods to execute after exec.
    */

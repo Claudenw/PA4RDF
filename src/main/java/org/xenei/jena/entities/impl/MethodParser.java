@@ -494,6 +494,13 @@ public class MethodParser {
     return findMethod(classSet, method.getName(), method.getParameterTypes());
   }
 
+  /**
+   * Find the method with the specified name and parameters in the set of classes.
+   * @param classSet The set of classes to search.
+   * @param methodName the method name to find.
+   * @param aParams the array of parameter classes.
+   * @return the list of methods that match the name and parameters.
+   */
   public List<Method> findMethod(
       final Set<Class<?>> classSet, final String methodName, final Class<?>[] aParams) {
     final List<Class<?>> lParams = Arrays.asList(aParams);

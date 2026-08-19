@@ -24,6 +24,9 @@ import org.apache.jena.datatypes.xsd.impl.XSDBaseNumericType;
  */
 public class LongDatatype extends XSDBaseNumericType {
 
+  /**
+   * Constructor for a Long instance.
+   */
   public LongDatatype() {
     super("long", Long.class);
   }

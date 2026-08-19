@@ -184,6 +184,10 @@ public class PredicateInfoImpl implements PredicateInfo {
     objectHandler = PredicateInfoImpl.getHandler(entityManager, concreteType, predicate);
   }
 
+  /**
+   * A copy constructor.
+   * @param pi the PredicateInfoImpl to copy.
+   */
   public PredicateInfoImpl(PredicateInfoImpl pi) {
     this.actionType = pi.actionType;
     this.concreteType = pi.concreteType;
@@ -357,45 +361,37 @@ public class PredicateInfoImpl implements PredicateInfo {
     }
   }
 
-  /** Get the action type for the functin. */
   @Override
   public ActionType getActionType() {
     return actionType;
   }
 
+  /**
+   * Gets the effective predicate for this predicate.
+   * @return the effective predicate for this predicate.
+   */
   public EffectivePredicate getEffectivePredicate() {
     return predicate;
   }
 
-  /*
-   * (non-Javadoc)
-   *
-   * @see org.xenei.jena.entities.impl.PredicateInfo#getFunction()
-   */
   @Override
   public String getMethodName() {
     return methodName;
   }
 
-  /*
-   * (non-Javadoc)
-   *
-   * @see org.xenei.jena.entities.impl.PredicateInfo#getNamespace()
-   */
   @Override
   public String getNamespace() {
     return predicate.namespace();
   }
 
+  /**
+   * Gets the ObjectHandler associated with this predicate.
+   * @return the ObjectHandler associated with this predicate.
+   */
   public ObjectHandler getObjectHandler() {
     return objectHandler;
   }
 
-  /*
-   * (non-Javadoc)
-   *
-   * @see org.xenei.jena.entities.impl.PredicateInfo#getProperty()
-   */
   @Override
   public Property getProperty() {
     if (property == null) {
@@ -404,21 +400,11 @@ public class PredicateInfoImpl implements PredicateInfo {
     return property;
   }
 
-  /*
-   * (non-Javadoc)
-   *
-   * @see org.xenei.jena.entities.impl.PredicateInfo#getUri()
-   */
   @Override
   public String getUriString() {
     return predicate.namespace() + predicate.name();
   }
 
-  /*
-   * (non-Javadoc)
-   *
-   * @see org.xenei.jena.entities.impl.PredicateInfo#getValue()
-   */
   @Override
   public Class<?> getValueClass() {
     return valueClass;

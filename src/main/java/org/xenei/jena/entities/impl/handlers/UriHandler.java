@@ -22,6 +22,12 @@ import org.xenei.jena.entities.impl.ObjectHandler;
 /** An ObjectHandler that handles converting RDFNodes to URI strings and vice versa */
 public class UriHandler implements ObjectHandler {
   /**
+   * Default constructor.
+   */
+  public UriHandler() {
+  }
+
+  /**
    * Convert the object as a string to an RDFNode.
    *
    * @param obj The object to convert

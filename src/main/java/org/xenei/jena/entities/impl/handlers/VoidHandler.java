@@ -20,6 +20,10 @@ import org.xenei.jena.entities.impl.ObjectHandler;
 /** An ObjectHandler that always returns null. */
 public class VoidHandler implements ObjectHandler {
   /**
+   * Default constructor.
+   */
+  public VoidHandler() {}
+  /**
    * Convert the object to null
    *
    * @param obj The object to convert

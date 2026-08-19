@@ -19,12 +19,16 @@ package org.xenei.jena.entities.impl;
  */
 public class TypeChecker {
 
+  private TypeChecker() {
+    //do not instantiate.
+  }
+
   /**
-   * True if <code>a</code> can be set from <code>b</code>
+   * True if {@code a} can be set from {@code b}.
    *
    * @param a The resulting class.
    * @param b The class to set from.
-   * @return true if an instance of <code>a</code> can be set with an instance of <code>b</code>.
+   * @return true if an instance of {@code a} can be set with an instance of {@code b}.
    */
   public static boolean canBeSetFrom(final Class<?> a, final Class<?> b) {
     if ((a != null) && (b != null)) {

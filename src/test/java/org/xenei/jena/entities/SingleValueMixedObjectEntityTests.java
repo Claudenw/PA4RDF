@@ -72,7 +72,7 @@ public class SingleValueMixedObjectEntityTests {
   @Test
   public void testC() {
     final char c = 'a';
-    final Character cc = new Character(c);
+    final Character cc = Character.valueOf(c);
     tc.setC(c);
     assertEquals(cc, Character.valueOf(tc.getC()));
     tc.setC('x');
@@ -84,7 +84,7 @@ public class SingleValueMixedObjectEntityTests {
   @Test
   public void testChar() {
     final char c = 'a';
-    final Character cc = new Character(c);
+    final Character cc = Character.valueOf(c);
     assertNull(tc.getChar());
     tc.setChar(c);
     assertEquals(cc, Character.valueOf(tc.getChar()));
@@ -97,7 +97,7 @@ public class SingleValueMixedObjectEntityTests {
   @Test
   public void testD() {
     final double c = 3.14;
-    final Double cc = new Double(c);
+    final Double cc = Double.valueOf(c);
     tc.setD(c);
     assertEquals(cc, Double.valueOf(tc.getD()));
     tc.setD(0.0);
@@ -109,7 +109,7 @@ public class SingleValueMixedObjectEntityTests {
   @Test
   public void testDbl() {
     final double c = 3.14;
-    final Double cc = new Double(c);
+    final Double cc = Double.valueOf(c);
     assertNull(tc.getDbl());
     tc.setDbl(c);
     assertEquals(cc, Double.valueOf(tc.getDbl()));
@@ -122,7 +122,7 @@ public class SingleValueMixedObjectEntityTests {
   @Test
   public void testF() {
     final float c = 3.14F;
-    final Float cc = new Float(c);
+    final Float cc = Float.valueOf(c);
     tc.setF(c);
     assertEquals(cc, Float.valueOf(tc.getF()));
     tc.setF(0.0F);
@@ -134,7 +134,7 @@ public class SingleValueMixedObjectEntityTests {
   @Test
   public void testFlt() {
     final float c = 3.14F;
-    final Float cc = new Float(c);
+    final Float cc = Float.valueOf(c);
     assertNull(tc.getFlt());
     tc.setFlt(c);
     assertEquals(cc, Float.valueOf(tc.getFlt()));
@@ -147,7 +147,7 @@ public class SingleValueMixedObjectEntityTests {
   @Test
   public void testI() {
     final int c = 3;
-    final Integer cc = new Integer(c);
+    final Integer cc = Integer.valueOf(c);
     tc.setI(c);
     assertEquals(cc, Integer.valueOf(tc.getI()));
     tc.setI(0);
@@ -159,7 +159,7 @@ public class SingleValueMixedObjectEntityTests {
   @Test
   public void testInt() {
     final int c = 3;
-    final Integer cc = new Integer(c);
+    final Integer cc = Integer.valueOf(c);
     assertNull(tc.getInt());
     tc.setInt(c);
     assertEquals(cc, Integer.valueOf(tc.getInt()));
@@ -172,7 +172,7 @@ public class SingleValueMixedObjectEntityTests {
   @Test
   public void testL() {
     final long c = 3;
-    final Long cc = new Long(c);
+    final Long cc = Long.valueOf(c);
     tc.setL(c);
     assertEquals(cc, Long.valueOf(tc.getL()));
     tc.setL(0L);
@@ -184,7 +184,7 @@ public class SingleValueMixedObjectEntityTests {
   @Test
   public void testLng() {
     final long c = 3;
-    final Long cc = new Long(c);
+    final Long cc = Long.valueOf(c);
     assertNull(tc.getLng());
     tc.setLng(c);
     assertEquals(cc, Long.valueOf(tc.getLng()));

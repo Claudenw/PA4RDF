@@ -16,8 +16,14 @@ package org.xenei.jena.entities;
 
 import org.xenei.jena.entities.impl.PredicateInfoImpl;
 
+/**
+ * Program to dump the registered data types.
+ */
 public class DumpDataTypes {
 
+  private DumpDataTypes() {
+    // do not instantiate
+  }
   /**
    * Dump the registered data types.
    *

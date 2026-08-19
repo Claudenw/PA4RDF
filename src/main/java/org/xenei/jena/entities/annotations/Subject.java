@@ -23,8 +23,8 @@ import java.lang.annotation.RetentionPolicy;
  *
  * <p>An entity class is a resource with known properties.
  *
- * <p>The types attribute are the URIs of the entity types as defined by <code>
- *  &lt;entity&gt; a &lt;type&gt;</code> The namespace attribute specifies the default namespace for
+ * <p>The types attribute are the URIs of the entity types as defined by the RDF triple
+ *  {@code [<entity> RDF:type <type>]}. The namespace attribute specifies the default namespace for
  * properties.
  */
 @Retention(RetentionPolicy.RUNTIME)

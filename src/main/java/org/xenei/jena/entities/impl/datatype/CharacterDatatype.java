@@ -40,6 +40,6 @@ public class CharacterDatatype extends XSDBaseStringType {
       throw new DatatypeFormatException(lexical, this, "more than 1 character");
     }
 
-    return new Character(val.charAt(0));
+    return Character.valueOf(val.charAt(0));
   }
 }

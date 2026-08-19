@@ -26,10 +26,18 @@ import org.xenei.jena.entities.PredicateInfo;
 import org.xenei.jena.entities.SubjectInfo;
 import org.xenei.jena.entities.annotations.Subject;
 
+/**
+ * The information for a class/interface.  This is the data associated with the
+ * subject of a set of triples.
+ */
 public class SubjectInfoImpl implements SubjectInfo {
   private final Class<?> implementedClass;
   private final Map<String, Map<ObjectHandler, PredicateInfo>> predicateInfo = new HashMap<>();
 
+  /**
+   * Constructor.
+   * @param implementedClass the class that is being impelemented.
+   */
   public SubjectInfoImpl(final Class<?> implementedClass) {
     this.implementedClass = implementedClass;
   }
@@ -48,23 +56,11 @@ public class SubjectInfoImpl implements SubjectInfo {
         .put(pi.getObjectHandler(), pi);
   }
 
-  /*
-   * (non-Javadoc)
-   *
-   * @see org.xenei.jena.entities.impl.SubjectInfo#getImplementedClass()
-   */
   @Override
   public Class<?> getImplementedClass() {
     return implementedClass;
   }
 
-  /*
-   * (non-Javadoc)
-   *
-   * @see
-   * org.xenei.jena.entities.impl.SubjectInfo#getPredicateInfo(java.lang.reflect
-   * .Method)
-   */
   @Override
   public PredicateInfo getPredicateInfo(final Method m) {
     if (m.isVarArgs() || (m.getParameterTypes().length > 1)) {
@@ -131,56 +127,30 @@ public class SubjectInfoImpl implements SubjectInfo {
     return null;
   }
 
-  /**
-   * Get the RDF Property for the method
-   *
-   * @param m The method to get the property for.
-   */
   @Override
-  public Property getPredicateProperty(final Method m) {
-    PredicateInfo pi = getPredicateInfo(m);
+  public Property getPredicateProperty(final Method method) {
+    PredicateInfo pi = getPredicateInfo(method);
     return pi == null ? null : pi.getProperty();
   }
 
-  /**
-   * Get the RDF property for a method name.
-   *
-   * @param methodName The method name to locate
-   */
   @Override
   public Property getPredicateProperty(final String methodName) {
     PredicateInfo pi = getPredicateInfo(methodName);
     return pi == null ? null : pi.getProperty();
   }
 
-  /*
-   * (non-Javadoc)
-   *
-   * @see
-   * org.xenei.jena.entities.impl.SubjectInfo#getUri(java.lang.reflect.Method)
-   */
   @Override
   public String getPredicateUriStr(final Method m) {
     PredicateInfo pi = getPredicateInfo(m);
     return pi == null ? null : pi.getUriString();
   }
 
-  /*
-   * (non-Javadoc)
-   *
-   * @see org.xenei.jena.entities.impl.SubjectInfo#getUri(java.lang.String)
-   */
   @Override
   public String getPredicateUriStr(final String function) {
     PredicateInfo pi = getPredicateInfo(function);
     return pi == null ? null : pi.getUriString();
   }
 
-  /**
-   * Get the subject annotation for this class.
-   *
-   * @return The subject annotation.
-   */
   @Override
   public Subject getSubject() {
     return implementedClass.getAnnotation(Subject.class);

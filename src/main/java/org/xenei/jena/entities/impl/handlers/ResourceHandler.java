@@ -20,6 +20,13 @@ import org.xenei.jena.entities.impl.ObjectHandler;
 
 /** An ObjectHandler that does not convert RDFNodes. */
 public class ResourceHandler implements ObjectHandler {
+
+  /**
+   * Default constructor.
+   */
+  public ResourceHandler() {
+  }
+
   /**
    * Convert an object to an RDFNode.
    *

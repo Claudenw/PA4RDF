@@ -22,6 +22,10 @@ public class MissingAnnotation extends Exception {
 
   @Serial private static final long serialVersionUID = -5874216486380814195L;
 
+  /**
+   * Constructor
+   * @param message the error message.
+   */
   public MissingAnnotation(final String message) {
     super(message);
   }

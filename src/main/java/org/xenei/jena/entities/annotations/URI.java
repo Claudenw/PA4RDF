@@ -20,8 +20,8 @@ import java.lang.annotation.RetentionPolicy;
 /**
  * An annotation to specify that a string parameter should be considered as a URI.
  *
- * <p>May be used as an annotation on a parameter or as a <code>type</code> in a <code>Predicate
- * </code> annotation.
+ * <p>May be used as an annotation on a parameter or as a {@code type} in a {@code Predicate}
+ * annotation.
  */
 @Retention(RetentionPolicy.RUNTIME)
 public @interface URI {}
