@@ -29,7 +29,7 @@ public interface SubjectInfo {
    *
    * @return The class that contains the annotation.
    */
-  public Class<?> getImplementedClass();
+  Class<?> getImplementedClass();
 
   /**
    * Get the predicateInfo or return null if not found
@@ -37,7 +37,7 @@ public interface SubjectInfo {
    * @param method The method to get information for.
    * @return PredicateInfo or null.
    */
-  public PredicateInfo getPredicateInfo(Method method);
+  PredicateInfo getPredicateInfo(Method method);
 
   /**
    * Get the predicate info for a method.
@@ -47,7 +47,7 @@ public interface SubjectInfo {
    *     method)
    * @return the PredicateInfo for the method.
    */
-  public PredicateInfo getPredicateInfo(String methodName, Class<?> clazz);
+  PredicateInfo getPredicateInfo(String methodName, Class<?> clazz);
 
   /**
    * Get the Property that is the predicate for the method.
@@ -55,7 +55,7 @@ public interface SubjectInfo {
    * @param method The method to lookup.
    * @return A property or null if method was not found
    */
-  public Property getPredicateProperty(Method method);
+  Property getPredicateProperty(Method method);
 
   /**
    * Get the Property that is the predicate for the method.
@@ -63,30 +63,30 @@ public interface SubjectInfo {
    * @param methodName The method name to lookup.
    * @return A property or null if function was not found
    */
-  public Property getPredicateProperty(String methodName);
+  Property getPredicateProperty(String methodName);
 
   /**
-   * The the URI string of the predicate property.
+   * The URI string of the predicate property.
    *
    * @param method The method to get the predicate for.
    * @return the URI string for the predicate property.
    */
-  public String getPredicateUriStr(Method method);
+  String getPredicateUriStr(Method method);
 
   /**
-   * The the URI string of the predicate property.
+   * The URI string of the predicate property.
    *
    * @param methodName The name of the method to get the predicate for.
    * @return the URI string for the predicate property.
    */
-  public String getPredicateUriStr(String methodName);
+  String getPredicateUriStr(String methodName);
 
   /**
    * Get the @Subject annotation object for this subject.
    *
    * @return the Subject annotation for this object.
    */
-  public Subject getSubject();
+  Subject getSubject();
 
   /**
    * Validate that this subject info implements all the methods for all the interfaces listed in
@@ -94,12 +94,12 @@ public interface SubjectInfo {
    *
    * @param iface The list of interfaces that this subjectInfo should implement.
    */
-  public void validate(final Collection<Class<?>> iface);
+  void validate(final Collection<Class<?>> iface);
 
   /**
    * Get a collection of all predicates for this subject.
    *
    * @return the collection of predicate info objects.
    */
-  public Collection<PredicateInfo> getPredicates();
+  Collection<PredicateInfo> getPredicates();
 }

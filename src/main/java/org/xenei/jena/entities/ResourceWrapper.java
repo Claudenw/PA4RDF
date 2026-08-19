@@ -28,7 +28,7 @@ public interface ResourceWrapper {
    * @return The Jena model resource.
    */
   @Predicate
-  public Resource getResource();
+  Resource getResource();
 
   /**
    * Get the EntityManager that created or decorated this Object
@@ -36,7 +36,7 @@ public interface ResourceWrapper {
    * @return The EntityManager that created this object.
    */
   @Predicate
-  public EntityManager getEntityManager();
+  EntityManager getEntityManager();
 
   /**
    * Get the SubjectInfo for this object.
@@ -44,5 +44,5 @@ public interface ResourceWrapper {
    * @return The SubjectInfo for this object.
    */
   @Predicate
-  public SubjectInfo getSubjectInfo();
+  SubjectInfo getSubjectInfo();
 }

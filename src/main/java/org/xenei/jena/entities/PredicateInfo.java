@@ -31,35 +31,35 @@ public interface PredicateInfo {
   /**
    * @return the action type for the predicate.
    */
-  public ActionType getActionType();
+  ActionType getActionType();
 
   /**
    * Get the method name that this predicate info is describing.
    *
    * @return the method name
    */
-  public String getMethodName();
+  String getMethodName();
 
   /**
    * Get the namespace URI for the predicate.
    *
    * @return The namespace URI.
    */
-  public String getNamespace();
+  String getNamespace();
 
   /**
    * Get the predicate as a property.
    *
    * @return The property for the predicate.
    */
-  public Property getProperty();
+  Property getProperty();
 
   /**
    * Get the predicate URI as a string.
    *
    * @return The URI for the predicate.
    */
-  public String getUriString();
+  String getUriString();
 
   /**
    * get the value class.
@@ -69,12 +69,12 @@ public interface PredicateInfo {
    *
    * @return The class
    */
-  public Class<?> getValueClass();
+  Class<?> getValueClass();
 
   /**
    * List of methods to execute after the exec.
    *
    * @return The list of methods to execute after exec.
    */
-  public List<Method> getPostExec();
+  List<Method> getPostExec();
 }

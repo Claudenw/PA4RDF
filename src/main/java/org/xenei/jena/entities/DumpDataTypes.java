@@ -27,7 +27,7 @@ public class DumpDataTypes {
    * The first format parameter is the URI of the data type, the second format parameter is the
    * class name. The default value is "%s | %s". To reverse the display use "%2$s | %1$s".
    *
-   * <p>arg2 = null class string This is the string to pring if the java class is not defined. If
+   * <p>arg2 = null class string This is the string to print if the java class is not defined. If
    * the nullCLassString is null registered data types without classes will not be printed.
    *
    * @param args the arguments
